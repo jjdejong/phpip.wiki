@@ -6,7 +6,7 @@ Logins are based on the `email` and `password` fields in the `actor` table. Auth
 
 The passwords are hashed with _bcrypt_ instead of _md5_, and don't use salt. So you need to change all the md5+salt passwords to _bcrypt_ ones. You can use the password reset functionality.
 
-The back-end for operating v2 is identical to that for v1 (Apache, PHP, MySQL, and a virtual host setup pointing to the `public` sub-folder...). See the v1 instructions. 
+The back-end for operating v2 is identical to that for v1 (Apache, PHP, MySQL, and a virtual host setup pointing to the `public` sub-folder...). See the [v1 instructions](https://github.com/jjdejong/phpip/wiki/Installing). 
 
 ## To get going
 * Install [composer](https://getcomposer.org/), then run `composer update` in the root folder.
