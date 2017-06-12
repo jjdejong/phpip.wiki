@@ -10,10 +10,10 @@ The back-end for operating v2 is identical to that for v1 (Apache, PHP, MySQL, a
 
 ## To get going
 * Start from an existing v1 installation.
-* Copy the phpip MySQL schema to a new one (say phpipv2).
-* Clone the phpip-v2 Git repository to a folder, say phpip-v2.
-* Install [composer](https://getcomposer.org/), then run `composer update` in the phpip-v2 folder.
-* Upgrade the phpipv2 schema with the script provided in /doc/scripts.
+* Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
+* Clone the `phpip-v2` Git repository to a folder, say `phpip-v2`.
+* Install [composer](https://getcomposer.org/), then run `composer update` in the `phpip-v2` folder.
+* Upgrade the `phpipv2` schema with the script provided in `/doc/scripts`.
 * Create an `.env` file with your database credentials (copy and tailor the provided `.env.example` file).
 * Run `php artisan key:generate`; `php artisan config:clear` (a command-line php is required).
 
