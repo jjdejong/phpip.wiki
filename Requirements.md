@@ -1,12 +1,20 @@
+Requirements are at least these of LARAVEL 5.8
+See https://laravel.com/docs/5.8/installation#server-requirements
 # Apache
 # MariaDB
 MariaDB >= 10.2
 # PHP
-Minimal version: 7.0
+Minimal version: 7.1.3
 
 Modules:
-- mysqli
+- pdo
+- pdo_mysql
 - fileinfo
+- Ctype
+- JSON
+- Mbstring
+- OpenSSL
+- Tokenizer
 # Composer
 Composer is used to sync Laravel components.
 # Browser
