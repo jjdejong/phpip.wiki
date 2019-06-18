@@ -3,8 +3,8 @@ Extensive use it made of autocompletion, in-place edition and generic ajax-fille
 ### Autocompletion
 
 Autocompletion fields are data-driven. To use the provided autocompletion functionality, define the following attributes in your input field:
-`data-ac="autocompletion source URL"`, e.g. `data-ac="/actor/autocomplete"`,
-`name="database column name to change"`, e.g. `name="actor_id"`.
+* `data-ac="autocompletion source URL"`, e.g. `data-ac="/actor/autocomplete"`,
+* `name="database column name to change"`, e.g. `name="actor_id"`.
 
 By default, the autocompletion source is configured to return `{ key: <an index>, value: <a value> }`. 
 `Value` is usually the "human readable" data displayed for selection, but often this data is not the data sent to the database. **Systematically `key` is sent to the database**.
