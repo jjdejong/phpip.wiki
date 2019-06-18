@@ -34,7 +34,7 @@ To identify what record to modify in the database, use the attribute `data-id="d
 
 ### Generic Ajax-filled Modals
 
-The top-level structure has an empty modal with `id="ajaxModal"` to which all the above functionality is attached. To implement that modal, use the following attributes in an <a> trigger element (buttons are usable the same way - see Bootstrap 4 documentation for further details):
+The top-level structure has an empty modal with `id="ajaxModal"` to which all the above functionality is attached. To implement that modal, use the following attributes in an `<a>` trigger element (buttons are usable the same way - see Bootstrap 4 documentation for further details):
 * `data-target="#ajaxModal"`,
 * `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`, 
 * `data-resource="REST resource that will handle changes made in the modal"`, e.g. `data-resource="/matter/"` (note the ending "/")
