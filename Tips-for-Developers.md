@@ -28,8 +28,8 @@ Moreover, `data-actarget` is used to identify the visible input field for displa
 Most of the data displayed in modals is in-place editable. The editable data is displayed in input fields that have no graphic attributes, so their content fits seamlessly with the other content. These input fields have the class `.noformat`. Such input fields are listened to for changes: as soon as you start typing in one, its background warns you, and the new content is sent to the server and refreshed as soon as you leave the input field (by clicking anywhere outside the field).
 
 To identify what record to modify in the database, use the attribute `data-id="database record id"` in:
-* the parent <tr> when the input field is displayed in a list of similar items (e.g. list of tasks),
-* the parent <table> in a window related to a single item (e.g. a modal showing the actor details).
+* the parent `<tr>` when the input field is displayed in a list of similar items (e.g. list of tasks),
+* the parent `<table>` in a window related to a single item (e.g. a modal showing the actor details).
 (For the moment, this functionality is thus implemented only in tables.)
 
 ### Generic Ajax-filled Modals
