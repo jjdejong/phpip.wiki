@@ -23,3 +23,9 @@ The passwords are hashed with _bcrypt_ instead of _md5_, and don't use a user-pr
 
 To fire a quick test, run `php artisan serve`, and point your browser to http://localhost:8000.
 
+## Upgrading
+The software is under development, so many changes can occur, sometimes on a daily basis. To stay up to date, dont forget to regularly pull the new commits by running:
+* `git pull` and
+* `composer install`
+
+The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. If you have installed phpIP initially with the migration scripts, just run `php artisan migrate`, which will apply the latest scripts. If you have migrated from v1, you need to manually apply the new migration scripts.
