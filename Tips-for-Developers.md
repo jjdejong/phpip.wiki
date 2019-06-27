@@ -19,7 +19,7 @@ This is in fact not a problem for (correctly designed) in-place edited data, bec
 * insert the following attribute in the visible input field: `data-actarget="database column name"`. Don't set the `name` attribute in the visible input field, nor an `id` with that name to avoid confusing the autocompletion functionality.
 
 For example, to insert/change an actor from a visible input field:
-* `<input type="hidden" name="actor_id" value="">`
+* `<input type="hidden" name="actor_id">`
 * `<input type="text" list="ajaxDatalist" data-ac="/actor/autocomplete" data-actarget="actor_id">`
 
 Moreover, `data-actarget` is used to identify the visible input field for displaying validation error messages linked to the `name` of the hidden field.
@@ -38,4 +38,4 @@ To identify what record to modify in the database, use the attribute `data-id="d
 The top-level structure has an empty modal with `id="ajaxModal"` to which all the above functionality is attached. To implement that modal, use the following attributes in an `<a>` trigger element (buttons are usable the same way - see Bootstrap 4 documentation for further details):
 * `data-target="#ajaxModal"`,
 * `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`, 
-* `data-resource="REST resource that will handle changes made in the modal"`, e.g. `data-resource="/matter/"` (note the ending "/")
+* `data-resource="REST resource for the modal"`, e.g. `data-resource="/matter/"` (note the ending "/")
