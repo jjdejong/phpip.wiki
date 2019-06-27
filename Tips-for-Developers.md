@@ -4,7 +4,7 @@ Extensive use it made of autocompletion, in-place edition and generic ajax-fille
 
 Autocompletion fields are data-driven and based on HTML5's datalist functionality. To use the provided autocompletion functionality, define the following attributes in your input field:
 * `data-ac="autocompletion source URL"`, e.g. `data-ac="/actor/autocomplete"`,
-* `name="database column name to change"`, e.g. `name="actor_id"`, and
+* `name="database column name to update"`, e.g. `name="actor_id"`, and
 * `list="ajaxDatalist"`. This is what triggers the HTML5 datalist functionality - you don't need to care about the actual datalist location and content, because it's just a generic placeholder for Ajax content.
 
 By default, the autocompletion source is configured to return `{ key: <an index>, value: <a value> }`. 
