@@ -26,12 +26,9 @@ Moreover, `data-actarget` is used to identify the visible input field for displa
 
 ### In-place Edition
 
-Most of the data displayed in modals is in-place editable. The editable data is displayed in input fields that have no graphic attributes, so their content fits seamlessly with the other content. These input fields have the class `.noformat`. Such input fields are listened to for changes: as soon as you start typing in one, its background warns you, and the new content is sent to the server and refreshed as soon as you leave the input field (by clicking anywhere outside the field).
+Most of the data displayed in modals is in-place editable. The editable data is displayed in input fields that have no graphic attributes, so their content fits seamlessly with the other content. These input fields have the class `.noformat`. Such input fields are listened to for changes: as soon as you start typing in one, its background warns you, and the new content is sent to the server and refreshed as soon as you leave the input field (by clicking anywhere outside the field or closing the edition window).
 
-To identify what record to modify in the database, use the attribute `data-id="database record id"` in:
-* the parent `<tr>` when the input field is displayed in a list of similar items (e.g. list of tasks),
-* the parent `<table>` in a window related to a single item (e.g. a modal showing the actor details).
-(For the moment, this functionality is thus implemented only in tables.)
+To identify what resource to modify in the database, use the attribute `data-resource="path of the resource"` in the input element itself or any parent element. Use the parent element when it has multiple children input fields sharing the same resource. For instance, in a <tr> having multiple <td>s with different data to modify for a same task, use `<td data-resource="/task/[task_id]">`.
 
 ### Generic Ajax-filled Modals
 
