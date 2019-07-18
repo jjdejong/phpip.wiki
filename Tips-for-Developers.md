@@ -8,7 +8,9 @@ Autocompletion fields are data-driven and based on HTML5's datalist functionalit
 * `list="ajaxDatalist"`. This is what triggers the HTML5 datalist functionality - you don't need to care about the actual datalist location and content, because it's just a generic placeholder for Ajax content.
 
 By default, the autocompletion source is configured to return:
+
 `{ key: <an index>, value: <a value> }`. 
+
 `Value` is usually the "human readable" data displayed for selection, but often this data is not the data sent to the database. **Systematically `key` is sent to the database**.
 
 So, in principle, as soon as you select a human readable item from your suggestions list, it will be replaced by `key` in the input field. 
@@ -30,6 +32,7 @@ Moreover, `data-actarget` is used to identify the visible input field for displa
 Most of the data displayed in modals is in-place editable. The editable data is displayed in input fields that have no graphic attributes, so their content fits seamlessly with the other content. These input fields have the class `.noformat`. Such input fields are listened to for changes: as soon as you start typing in one, its background warns you, and the new content is sent to the server and refreshed as soon as you leave the input field (by clicking anywhere outside the field or closing the edition window).
 
 To identify what resource to modify in the database, use the attribute `data-resource="path of the resource"` in the input element itself or any parent element. Use the parent element when it has multiple children input fields sharing the same resource. For instance, in a `<tr>` having multiple `<td>`s with different data to modify for a same task, use:
+
 `<td data-resource="/task/[task_id]">`.
 
 ### Generic Ajax-filled Modals
