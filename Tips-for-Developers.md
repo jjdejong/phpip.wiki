@@ -41,7 +41,7 @@ The top-level structure has an empty modal with `id="ajaxModal"` to which all th
 * `data-target="#ajaxModal"`,
 * `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`
 
-### Lists with a side panel showing Ajax loaded item details (
+### Lists with a side panel showing Ajax loaded item details
 
 Example: the `actor.index` view with a side-panel receiving the `actor.show` view of a selected actor.
 
