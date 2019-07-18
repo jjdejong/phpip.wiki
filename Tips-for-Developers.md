@@ -39,5 +39,18 @@ To identify what resource to modify in the database, use the attribute `data-res
 
 The top-level structure has an empty modal with `id="ajaxModal"` to which all the above functionality is attached. To implement that modal, use the following attributes in an `<a>` trigger element (buttons are usable the same way - see Bootstrap 4 documentation for further details):
 * `data-target="#ajaxModal"`,
-* `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`, 
-* `data-resource="REST resource for the modal"`, e.g. `data-resource="/matter/"` (note the ending "/")
+* `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`
+
+### Lists with a side panel showing Ajax loaded item details (
+
+Example: the `actor.index` view with a side-panel receiving the `actor.show` view of a selected actor.
+
+The `app.blade.php` file contains generic functions for handling these. The index view should have:
+* a column with a `table` for the list, and 
+* a column for the panel. 
+
+The panel is a `card` having a `card-body` with `id="ajaxPanel"`.
+
+The first cell of each table row is an `<a>` element with attributes: 
+* `href="link of the show view`" and 
+* `data-panel="ajaxPanel"`
