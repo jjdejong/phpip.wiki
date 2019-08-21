@@ -15,7 +15,7 @@ This creates a blank database with basic configuration. You're ready to go with 
 
 ## Migrate an existing v1 installation.
 * Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
-* Upgrade the `phpipv2` schema with the script provided in `/doc/scripts`.
+* Upgrade the `phpipv2` schema with the script provided in `/database/migrations/sql`.
 
 Then you need to update the `password` field of your users. Logins are based on the `login` and `password` fields in the `actor` table only (they are no loger replicated in the MySQL users table). Authorizations will be implemented through the `default_role` field of the users - set this field to "DBA" to get full permissions in the future.
 
