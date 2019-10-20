@@ -16,7 +16,7 @@ This creates a blank database with basic configuration. You're ready to go with 
 ## Migrate an existing v1 installation.
 * Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
 * Upgrade the `phpipv2` schema with the script provided in `/database/migrations/sql`.
-* Apply further updates to the tables by running the "xxx_update_tables.php" migration scripts - to do this, go in the `/database/migrations` folder, move all the scripts except the "xxx_update_tables.php" scripts out of the folder, and run `php artisan migrate`from the root folder. 
+* Apply further updates to the tables by running the "xxx_update_tables.php" migration scripts - to do this, go in the `/database/migrations` folder, move all the scripts except the "xxx_update_tables.php" scripts out of the folder, and run `php artisan migrate`from the root folder. You may want to restore the `/database/migrations` folder to its original state afterwards for pulling later updates without confusing git.
 
 Then you need to update the `password` field of your users. Logins are based on the `login` and `password` fields in the `actor` table only (they are no longer replicated in the MySQL users table). Authorizations will be implemented through the `default_role` field of the users - set this field to "DBA" to get full permissions in the future.
 
