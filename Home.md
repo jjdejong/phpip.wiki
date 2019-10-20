@@ -7,13 +7,13 @@ The back-end for operating v2 is identical to that for v1 (Apache, PHP, MySQL, a
 * Create an `.env` file with your database credentials (copy and tailor the provided `.env.example` file).
 * Run `php artisan key:generate; php artisan config:clear` (a command-line php is required).
 
-## Start a new database
+## Starting a new database
 * Run `php artisan migrate --seed`
 This creates a blank database with basic configuration. You're ready to go with the credentials phpipuser/changeme.
 
 * For adding sample data, run `php artisan db:seed --class=SampleSeeder`.
 
-## Migrate an existing v1 installation.
+## Migrating an existing v1 installation
 * Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
 * Upgrade the `phpipv2` schema with the script provided in `/database/migrations/sql`.
 * Apply further updates to the tables by running the "xxx_update_tables.php" migration scripts - to do this, go in the `/database/migrations` folder, move all the scripts except the "xxx_update_tables.php" scripts out of the folder, and run `php artisan migrate`from the root folder. You may want to restore the `/database/migrations` folder to its original state afterwards for pulling later updates without confusing git.
@@ -29,4 +29,4 @@ The software is under development, so many changes can occur, sometimes on a dai
 * `git pull` and
 * `composer install`
 
-The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. If you have installed phpIP initially with the migration scripts, just run `php artisan migrate`, which will apply the latest scripts. If you have migrated from v1, you need to manually apply the new migration scripts.
+The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. If you have installed phpIP initially with the migration scripts, just run `php artisan migrate`, which will apply the latest scripts. If you have migrated from v1, you need to manually apply the "xxx_update_tables" migration scripts as explained in the third bullet of "Migrating an existing v1 installation".
