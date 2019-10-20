@@ -29,4 +29,4 @@ The software is under development, so many changes can occur, sometimes on a dai
 * `git pull` and
 * `composer install`
 
-The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. If you have installed phpIP initially with the migration scripts, just run `php artisan migrate`, which will apply the latest scripts. If you have migrated from v1, you need to manually apply the "xxx_update_tables" migration scripts as explained in the third bullet of "Migrating an existing v1 installation".
+The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. If you have installed phpIP initially with the migration scripts, just run `php artisan migrate`, which will apply the latest scripts. If you have migrated from v1, you need to manually apply the "xxx_update_tables" migration scripts as explained in the third bullet of "Migrating an existing v1 installation" (you don't need to move the already executed scripts, because the migration process logs them and will only execute each script once, in the order of the time stamps).
