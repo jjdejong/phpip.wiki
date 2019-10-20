@@ -16,8 +16,9 @@ This creates a blank database with basic configuration. You're ready to go with 
 ## Migrate an existing v1 installation.
 * Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
 * Upgrade the `phpipv2` schema with the script provided in `/database/migrations/sql`.
+* Apply further updates to the tables by running the "xxx_update_tables.php" migration scripts - to do this, go in the `/database/migrations` folder, move all the scripts except the "xxx_update_tables.php" scripts out of the folder, and run `php artisan migrate`from the root folder. 
 
-Then you need to update the `password` field of your users. Logins are based on the `login` and `password` fields in the `actor` table only (they are no loger replicated in the MySQL users table). Authorizations will be implemented through the `default_role` field of the users - set this field to "DBA" to get full permissions in the future.
+Then you need to update the `password` field of your users. Logins are based on the `login` and `password` fields in the `actor` table only (they are no longer replicated in the MySQL users table). Authorizations will be implemented through the `default_role` field of the users - set this field to "DBA" to get full permissions in the future.
 
 The passwords are hashed with _bcrypt_ instead of _md5_, and don't use a user-provided salt. So you need to change all the md5+salt passwords of v1 to _bcrypt_ ones. You can use the password reset functionality of the UI or change the password hashes manually in the `actor` table with a bcrypt hash. You can generate a bcrypt hash using the command `php -r 'echo password_hash("your password",PASSWORD_BCRYPT) . "\n";'`.
 
