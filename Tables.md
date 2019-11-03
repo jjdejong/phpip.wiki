@@ -1,6 +1,6 @@
 # Table Structure #
 
-Each table has three audit fields: creator containing the database user name of the user who created the record; updated containing the last update time-stamp of the record; and updater containing the user name of the user who updated the record. These are changed by triggers.
+Each table has three audit fields: uddater containing the database user name of the user who created or updated at last the record; created\_at containing the creation time-stamp of the record; and updated\_at containing the last update time-stamp of the record. These are changed by triggers.
 
 
 ## matter ##
@@ -291,8 +291,12 @@ Defines actors that are automatically inserted in newly created matters.
 
 # Views
 
-There are a few views provided with the phpip schema. Some were created for our own needs, but some are "system" views that are used by triggers and the PHP code, so you should not delete them or change them without knowing what you're doing. These system views are:
+There are a few views provided with the phpIP schema. Some were created for our own needs, but some are "system" views that are used by triggers and the PHP code, so you should not delete them or change them without knowing what you're doing. These system views are:
 
 ## task\_list
 
 ## event\_lnk\_list
+
+## matter\_actors
+
+## matter\_classifiers
