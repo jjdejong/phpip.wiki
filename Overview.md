@@ -4,7 +4,7 @@ The user interface (UI) was designed to be intuitive. If something seems tedious
 ## Home Page #
 Upon logging in, you are directed to the home page. This page is also reached via the "Home" tab on the top right navigation bar.
 
-![home-page](https://github.com/jjdejong/phpip-v2/blob/master/doc/screenshots/Home-page.png)
+![home-page](screenshots/Home-page.png)
 
 This home page shows your (the connected user's) personal portfolio status and open tasks.
 
@@ -40,7 +40,7 @@ This page is reached via the "Matter" tab on the top right navigation bar. The M
 
 Clicking on "New" opens a popup window to create a new matter.
 
-![matter-list](https://github.com/jjdejong/phpip-v2/blob/master/doc/screenshots/Matter-list.png)
+![matter-list](screenshots/Matter-list.png)
 
   * **Case reference and UID**
 Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, read on.
@@ -70,17 +70,17 @@ Clicking on a specific matter in the list opens a view of the matter's details i
 
 ## Matter Detail #
 
-![matter-view](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-view.png)
+![matter-view](screenshots/Matter-view.png)
 
 ### Actors
 
 This frame gathers all the actors involved in the matter, grouped by roles. You can add as many actors under as many roles as you need. The actor information is summary - mainly their names (or shorter "display names" when they are set in the [actor table](Tables#actor)), and another piece of information you can configure for the role (reference, company, ownership ratio, date). Clicking on the name of an actor opens a modal box with the actor's personal information from the actor table (full name, address, person type, company relationships...). You can directly update the information in that box if necessary.
 
-![matter-actor](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-actor.png)
+![matter-actor](screenshots/Matter-actor.png)
 
 Clicking on the pen on the role row opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by children matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-drop the icon at left.
 
-![matter-role](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-role.png)
+![matter-role](screenshots/Matter-role.png)
 
 A "+" sign next to a role name allows you to add an actor to the matter under that role. To add an actor with a new role, use the "Add Actor" button in the actor frame header.
 
@@ -99,18 +99,26 @@ In this place, you enter elements of the matter of these types:
 The "Status" frame displays the main events related to the matter, with its name, its date and optionnaly information like number. The filing, publication and grant numbers, when available, link to the application information in Espacenet. Only events which are status events are displayed in this frame. Events you wish to show as "status events" are configured by setting the **status\_event** flag in the [event\_name table](Tables#event_name).
 By clicking on the three points column, you open a popup window which contents all the events. You can edit them or add a new one. When the window is closed, rules to connect new tasks are processed and the tasks frame is updated according to modified or added events.
 
+![matter-events](screenshots/Events-list.png)
+
+
 ### Tasks
 
 The "Open tasks" frame displays the tasks which are not yet marked as done. Each task is linked to an event and is created either according to rules after the creation of the related events, or freely by you. The task has a name selected in a list from [event\_name table](Tables#event_name).
 By clicking on the three points column, you open a popup window which contents all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
 
+![matter-tasks](screenshots/Tasks-list.png)
+
 ### Renewals
 
 By default, patent renewals tasks are recorded only for France and European applications. You can add rules for other countries.
+By clicking on the three points column, you can mark a renewal as done, or edit the cost and the fee.
+
+![renewals](screenshots/Renewals-list.png)
 
 ### Classifiers
 
-Here you can add information like TM or patent classes, abstract. 
+Here you can add information like TM or patent classes, or abstract. 
 
 ### Notes
 
@@ -122,6 +130,22 @@ This frame content all the matters related to the same family. They are designed
 
 ### Copy summary
 
-You will find here a summary in English or in French of the matter to include in corespondance about this matter. 
+You will find here a summary in English or in French of the matter to include in correspondance about this matter. The content goes in your clipboard.
+
+![summary](screenshots/Summary.png)
+
+## Matter actions
+
+### Clone Matter
+
+This action create a new matter with a copy of the data of the cloned matter, except events and tasks, and with a new caseref. This new matter claims the priority of the parent one.
+
+### New child
+
+This action create a new matter with the same caseref as the parent and inheriting data from it, like actors and classifiers. This action is provided for extension of a matter claiming the priority of the parent.
+
+### Enter National Phase
+
+This action is provided for new matters after a PCT application and validations of a European patent. You can build a list of countries by adding them one by one. A default list is provided, but you can delete countries you are not interested for.
 
 More to come...
