@@ -103,8 +103,7 @@ You should see the login screen again. You still won't get past that, because yo
 * Run `php artisan migrate --seed`
 This creates a blank database with basic configuration. You're ready to go with the credentials phpipuser/changeme.
 
-* For adding sample data, run further `php artisan db:seed --class=SampleSeeder`.
-the provided `.env.example` file for starting (adapt it according to your needs and later database settings):
+* For playing around with sample data, further run `php artisan db:seed --class=SampleSeeder`.
 
 ## 3.2 Migrating an existing v1 installation
 
