@@ -97,7 +97,7 @@ In this place, you enter elements of the matter of these types:
 ### Status and events
 
 The "Status" frame displays the main events related to the matter, with its name, its date and optionnaly information like number. The filing, publication and grant numbers, when available, link to the application information in Espacenet. Only events which are status events are displayed in this frame. Events you wish to show as "status events" are configured by setting the **status\_event** flag in the [event\_name table](Tables#event_name).
-By clicking on the three points column, you open a popup window which contents all the events. You can edit them or add a new one. When the window is closed, rules to connect new tasks are processed and the tasks frame is updated according to modified or added events.
+By clicking on the three points column, you open a popup window which contains all the events. You can edit them or add a new one. When the window is closed, rules to connect new tasks are processed and the tasks frame is updated according to modified or added events.
 
 ![matter-events](screenshots/Events-list.png)
 
@@ -105,7 +105,7 @@ By clicking on the three points column, you open a popup window which contents a
 ### Tasks
 
 The "Open tasks" frame displays the tasks which are not yet marked as done. Each task is linked to an event and is created either according to rules after the creation of the related events, or freely by you. The task has a name selected in a list from [event\_name table](Tables#event_name).
-By clicking on the three points column, you open a popup window which contents all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
+By clicking on the three points column, you open a popup window which contains all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
 
 ![matter-tasks](screenshots/Tasks-list.png)
 
@@ -122,15 +122,15 @@ Here you can add information like TM or patent classes, or abstract.
 
 ### Notes
 
-This field can content any text.
+This field can contain any text.
 
 ### Related matters
 
-This frame content all the matters related to the same family. They are designed with the suffix comprising the country, the origin and the index, and can be clicked to open the related page.
+This frame contains all the matters related to the same family. They are designed with the suffix comprising the country, the origin and the index, and can be clicked to open the related page.
 
 ### Copy summary
 
-You will find here a summary in English or in French of the matter to include in correspondance about this matter. The content goes in your clipboard.
+You will find here a summary in English or in French of the matter to include in correspondence about this matter. The content goes in your clipboard.
 
 ![summary](screenshots/Summary.png)
 
