@@ -31,15 +31,15 @@ sudo a2enmod rewrite
 
 ## 1.2. phpIP #
 
-The code goes in folder <font color='blue'>/var/www/html/phpip-v2</font>.
+The code goes in folder <font color='blue'>/var/www/html/phpip</font>.
 
 Install it via Git. You may need to install Git first:
 ```
 sudo apt install git-core
 ```
 
-* Clone the `phpip-v2` Git repository to a folder, say `phpip-v2`.
-* Install [composer](https://getcomposer.org/), then run `composer install` in the `phpip-v2` folder.
+* Clone the `phpip-v2` Git repository to a folder, say `phpip`.
+* Install [composer](https://getcomposer.org/), then run `composer install` in the `phpip` folder.
 * Create an `.env` file with your database credentials (copy and tailor the provided `.env.example` file).
 * Run `php artisan key:generate; php artisan config:clear` (a command-line php is required).
 
@@ -48,7 +48,7 @@ sudo apt install git-core
 ## 2.1 Quick start and check #
 
 The tool is now accessible by pointing your browser to:
-`http://<your server>/phpip-v2/public`
+`http://<your server>/phpip/public`
 
 You should see a login screen. You won't get past that, because no tables or users have been installed yet in MySQL.
 
@@ -64,11 +64,11 @@ sudo nano /etc/apache2/sites-enabled/phpip.conf
 ```
 <VirtualHost *:80>
     ServerName phpip.local
-    DocumentRoot /var/www/html/phpip-v2/public
+    DocumentRoot /var/www/html/phpip/public
     ErrorLog /var/log/phpip-apache2/error.log
     CustomLog /var/log/apache2/phpip-access.log combined
 </VirtualHost>
-<Directory /var/www/html/phpip-v2/public>
+<Directory /var/www/html/phpip/public>
     Options Indexes MultiViews FollowSymLinks
     DirectoryIndex index.php
     AllowOverride All
