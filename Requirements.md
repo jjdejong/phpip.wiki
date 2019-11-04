@@ -1,6 +1,6 @@
 Requirements are at least these of LARAVEL 5.8
 See https://laravel.com/docs/5.8/installation#server-requirements
-# Apache
+# Apache (Nginx also works)
 # MySQL/MariaDB
 * MariaDB >= 10.2
 * MySQL >= 5.7
