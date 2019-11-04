@@ -80,7 +80,7 @@ sudo nano /etc/apache2/sites-enabled/phpip.conf
     Order allow,deny
     Allow from all
 </Directory>
-
+```
 Enable mod\_rewrite in Apache:
 ```
 sudo a2enmod rewrite
