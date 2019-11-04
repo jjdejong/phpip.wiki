@@ -15,42 +15,47 @@ sudo apt upgrade
 
 ## 1.1. Apache, PHP and MySQL #
 
-Install these as follows:
+Install these and other needed dependencies (Git and Composer) as follows:
     
-  * In a console, type:
+In a console, type:
 
 ```
-sudo apt install lamp-server^ php7.2-simplexml
+sudo apt install lamp-server^ php7.2-simplexml php7.2-mbstring unzip git-core composer
 ```
-
-  * Enable mod\_rewrite in Apache:
-
+Create the database `phpip` accessible with all privileges by user `phpip` with password `phpip` (change that in production!):
 ```
-sudo a2enmod rewrite
+echo "CREATE DATABASE phpip; GRANT ALL PRIVILEGES ON phpip.* TO phpip@localhost IDENTIFIED BY 'phpip'; GRANT SUPER ON *.* TO phpip@localhost" | sudo mysql
 ```
 
 ## 1.2. phpIP #
 
-The code goes in folder <font color='blue'>/var/www/html/phpip</font>.
-
-Install it via Git. You may need to install Git first:
+The code can be installed anywhere with the virtual server approach, but it makes sense to install it in `/var/www/html/phpip`. Create the folder and change its owner to yourself:
 ```
-sudo apt install git-core
+sudo mkdir /var/www/html/phpip
+sudo chown <your login>.www-data /var/www/html/phpip
 ```
+Clone the `phpip-v2` Git repository to the folder `/var/www/html/phpip`:
+```
+git clone https://github.com/jjdejong/phpip-v2.git /var/www/html/phpip
+```
+Then run:
+```
+cd /var/www/html/phpip
+composer install
+```
+Create an `.env` file with your database credentials. You can copy the provided `.env.example` file (and tailor it later):
+```
+cp .env.example .env
+```
+Finally run `php artisan key:generate; php artisan config:clear`.
 
-* Clone the `phpip-v2` Git repository to a folder, say `phpip`.
-* Install [composer](https://getcomposer.org/), then run `composer install` in the `phpip` folder.
-* Create an `.env` file with your database credentials (copy and tailor the provided `.env.example` file).
-* Run `php artisan key:generate; php artisan config:clear` (a command-line php is required).
-
-# 2. Configuring #
+# 2. Configuring Apache #
 
 ## 2.1 Quick start and check #
 
-The tool is now accessible by pointing your browser to:
-`http://<your server>/phpip/public`
+To fire a quick test, run `php artisan serve`, and point your browser to http://localhost:8000.
 
-You should see a login screen. You won't get past that, because no tables or users have been installed yet in MySQL.
+You should see a home page with a login link. You won't get past that, because no tables or users have been installed yet in MySQL.
 
 ## 2.2 Virtual host in Apache #
 
@@ -75,18 +80,19 @@ sudo nano /etc/apache2/sites-enabled/phpip.conf
     Order allow,deny
     Allow from all
 </Directory>
-```
 
-  * Save and reload Apache:
+Enable mod\_rewrite in Apache:
 ```
-sudo service apache2 reload
+sudo a2enmod rewrite
 ```
-
+Save and reload Apache:
+```
+sudo systemctl restart apache2
+```
 You then need to create a DNS entry mapping name "phpip.local", i.e. the value of parameter **ServerName** in the above **VirtualHost** definition, to the IP address of your server. If this is obscure to you, the simplest is to add the following line in the "hosts" file of the workstations that will access phpIP:
 ```
 <your server's IP address>    phpip.local
 ```
-
 On Windows workstations, the "hosts" file is usually in:
 <font color='blue'>c:\windows\system32\drivers\etc\hosts</font>
 
@@ -94,7 +100,7 @@ On Macs and Linux workstations, it is located in <font color='blue'>/etc/hosts</
 
 Now point your browser to http://phpip.local.
 
-You should see the login screen again. You still won't get past that, because you have no database yet.
+You should see the home page and login link again. You still won't get past that, because you have no database yet.
 
 # 3. Database
 
