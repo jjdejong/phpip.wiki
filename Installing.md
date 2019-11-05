@@ -75,9 +75,9 @@ chgrp -R www-data bootstrap/cache
 
 ## 2.1 Quick start and check #
 
-To fire a quick test, run `php artisan serve`, and point your browser to http://localhost:8000.
+To run a quick test, point your browser to `http://localhost/phpip/public`.
 
-You should see a home page with a login link. You won't get past that, because no tables or users have been installed yet in MySQL.
+You should see a cover page with a login link. You won't get past that, because no tables or users have been installed yet in MySQL.
 
 ## 2.2 Virtual host in Apache #
 
@@ -122,14 +122,14 @@ On Macs and Linux workstations, it is located in <font color='blue'>/etc/hosts</
 
 Now point your browser to http://phpip.local.
 
-You should see the home page and login link again. You still won't get past that, because you have no database yet.
+You should see the cover page and login link again. You still won't get past that, because you have no database yet.
 
 # 3. Database
 
 ## 3.1 Starting a new database
 
 * Run `php artisan migrate --seed`
-This creates a blank database with basic configuration. You're ready to go with the credentials phpipuser/changeme.
+This creates a blank database with basic configuration. You're ready to go with the credentials `phpipuser:changeme`.
 
 * For playing around with sample data, further run `php artisan db:seed --class=SampleSeeder`.
 
@@ -137,9 +137,9 @@ This creates a blank database with basic configuration. You're ready to go with 
 
 ### Migrate the v1 database
 
-* Copy the `phpip` MySQL schema to a new one (say `phpipv2`).
-* Upgrade the `phpipv2` schema with the script provided in `/database/migrations/sql`.
-* Apply further updates to the tables by running the "xxx_update_tables.php" migration scripts - to do this, run `php artisan migrate` from the root folder.
+* Backup the `phpip` MySQL schema.
+* Upgrade the `phpip` schema with the script provided in `/database/migrations/sql`.
+* Apply further updates to the tables using Laravel's "migration" process, i.e. run `php artisan migrate` from the root folder - this will apply any new script present in `database/migrations` since last running that command.
 
 ### Migrate the passwords
 
