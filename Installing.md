@@ -1,18 +1,18 @@
 The back-end for operating is a web server (Apache, PHP, MySQL, and a virtual host setup pointing to the `public` sub-folder...). You need MySQL version 5.7 or greater (or MariaDB 10.2 or greater), supporting virtual columns.
 
-These instructions are provided for Ubuntu Server editions. They have been tested with 16.04 (Xenial) and 18.04 (Bionic). You may need to adapt them for other Linux distributions.
+These instructions are provided for Ubuntu Server editions. They have been tested with 18.04 (Bionic). You may need to adapt them for other Linux distributions.
 
-_NOTE that the user interface has only been developed and tested with FireFox in mind. It is likely that there will be artifacts if you use Internet Explorer. We do not envisage improving support for IE ourselves, since we only use FireFox._
+_NOTE that the user interface has only been developed and tested with recent FireFox releases (60 is known to not work). There may be artifacts with other web browsers - share your issues with us._
 
 # 0. Automated installation #
 
-A fully unattended installation script is available for Ubuntu Bionic (18.04). Download it, make it executable, and run it with sudo:
+A fully unattended installation script is available for a _fresh_ install of a vanilla Ubuntu Bionic server. Download it on your server, make it executable, and run it with sudo:
 ```
 wget https://github.com/jjdejong/phpip-v2/raw/master/doc/install-phpip-bionic.sh
 chmod a+x install-phpip-bionic.sh
- sudo ./install-phpip-bionic.sh 
+sudo ./install-phpip-bionic.sh 
 ```
-You may then skip the rest of the instructions up to the "Upgrading" section.
+You may then skip the rest of the below instructions up to the "Upgrading" section. If something doesn't work, check the below details.
 
 # 1. Installing the required packages #
 
@@ -36,6 +36,7 @@ Create the database `phpip` accessible with all privileges by user `phpip` with 
 ```
 echo "CREATE DATABASE phpip; GRANT ALL PRIVILEGES ON phpip.* TO phpip@localhost IDENTIFIED BY 'phpip'; GRANT SUPER ON *.* TO phpip@localhost" | sudo mysql
 ```
+(This command assumes that mysql has been freshly installed with default options, where no password is required for root when running mysql with sudo.)
 
 ## 1.2. phpIP #
 
