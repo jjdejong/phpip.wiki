@@ -4,6 +4,16 @@ These instructions are provided for Ubuntu Server editions. They have been teste
 
 _NOTE that the user interface has only been developed and tested with FireFox in mind. It is likely that there will be artifacts if you use Internet Explorer. We do not envisage improving support for IE ourselves, since we only use FireFox._
 
+# 0. Automated installation #
+
+A fully unattended installation script is available for Ubuntu Bionic (18.04). Download it, make it executable, and run it with sudo:
+```
+wget https://github.com/jjdejong/phpip-v2/raw/master/doc/install-phpip-bionic.sh
+chmod a+x install-phpip-bionic.sh
+ sudo ./install-phpip-bionic.sh 
+```
+You may then skip the rest of the instructions up to the "Upgrading" section.
+
 # 1. Installing the required packages #
 
 Make sure your software is up to date and you have the universe repository enabled. In a console, type:
@@ -29,16 +39,16 @@ echo "CREATE DATABASE phpip; GRANT ALL PRIVILEGES ON phpip.* TO phpip@localhost 
 
 ## 1.2. phpIP #
 
-The code can be installed anywhere with the virtual server approach, but it makes sense to install it in `/var/www/html/phpip`. Create the folder and change its owner to yourself:
+The code can be installed anywhere with the virtual server approach, but it makes sense to install it in `/var/www/html/phpip`. Create the folder and change its owner to yourself so that you don't need to use `sudo` to work there:
 ```
 sudo mkdir /var/www/html/phpip
-sudo chown <your login>.www-data /var/www/html/phpip
+sudo chown <your login> /var/www/html/phpip
 ```
 Clone the `phpip-v2` Git repository to the folder `/var/www/html/phpip`:
 ```
 git clone https://github.com/jjdejong/phpip-v2.git /var/www/html/phpip
 ```
-Then run:
+Install Laravel's dependencies:
 ```
 cd /var/www/html/phpip
 composer install
@@ -47,7 +57,18 @@ Create an `.env` file with your database credentials. You can copy the provided 
 ```
 cp .env.example .env
 ```
-Finally run `php artisan key:generate; php artisan config:clear`.
+Generate a fresh Laravel configuration:
+```
+php artisan key:generate
+php artisan config:clear
+```
+Set some write permissions for the web server:
+```
+chmod -R g+rw storage
+chmod -R g+rw bootstrap/cache
+chgrp -R www-data storage
+chgrp -R www-data bootstrap/cache
+```
 
 # 2. Configuring Apache #
 
