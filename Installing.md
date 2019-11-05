@@ -34,7 +34,7 @@ sudo apt install lamp-server^ php7.2-simplexml php7.2-mbstring unzip git-core co
 ```
 Create the database `phpip` accessible with all privileges by user `phpip` with password `phpip` (change that in production!):
 ```
-echo "CREATE DATABASE phpip; GRANT ALL PRIVILEGES ON phpip.* TO phpip@localhost IDENTIFIED BY 'phpip'; GRANT SUPER ON *.* TO phpip@localhost" | sudo mysql
+echo "CREATE DATABASE phpip; GRANT ALL PRIVILEGES ON phpip.* TO phpip@localhost IDENTIFIED BY 'phpip';" | sudo mysql
 ```
 (This command assumes that mysql has been freshly installed with default options, where no password is required for root when running mysql with sudo.)
 
