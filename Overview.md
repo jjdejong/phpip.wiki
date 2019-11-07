@@ -50,7 +50,7 @@ The "UID" column displays a unique "human-readable" identifier of the matter, wh
   * **Filtering**
 Note that you can type search terms in the "filter boxes" under the header names. The list will be dynamically updated to display only the matters that match the terms you type in the filter boxes. You can type terms in any number of filter boxes to further refine the displayed results - the conditions are ANDed. Except for the title field, the queries performed on the other fields are of the type "starts with...". The dates are therefore displayed in POSIX format (YYYY-MM-DD), so that you can easily filter by year and then month.
 
-If you wish to filter on a term at any position in a field, first key in "%25", which is the URL-encoded version of MySQL's wild character "%".
+If you wish to filter on a term at any position in a field, add the wild character "%" at the beginning of the term.
 
   * **Show All/Show Containers**
 By default, the "Show All" option is checked. The whole portfolio is displayed (or all matters corresponding to the specific item you clicked in the "Matter" tab).
