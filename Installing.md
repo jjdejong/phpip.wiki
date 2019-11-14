@@ -8,7 +8,7 @@ _NOTE that the user interface has only been developed and tested with recent Fir
 
 A fully unattended installation script is available for a _fresh_ install of a vanilla Ubuntu Bionic server. Download it on your server, make it executable, and run it with sudo:
 ```
-wget https://github.com/jjdejong/phpip-v2/raw/master/doc/install-phpip-bionic.sh
+wget https://github.com/jjdejong/phpip/raw/master/doc/install-phpip-bionic.sh
 chmod a+x install-phpip-bionic.sh
 sudo ./install-phpip-bionic.sh 
 ```
@@ -45,9 +45,9 @@ The code can be installed anywhere with the virtual server approach, but it make
 sudo mkdir /var/www/html/phpip
 sudo chown <your login> /var/www/html/phpip
 ```
-Clone the `phpip-v2` Git repository to the folder `/var/www/html/phpip`:
+Clone the `phpip` Git repository to the folder `/var/www/html/phpip`:
 ```
-git clone https://github.com/jjdejong/phpip-v2.git /var/www/html/phpip
+git clone https://github.com/jjdejong/phpip.git /var/www/html/phpip
 ```
 Install Laravel's dependencies:
 ```
