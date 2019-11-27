@@ -2,10 +2,9 @@ Extensive use it made of autocompletion, in-place edition and generic ajax-fille
 
 ### Autocompletion
 
-Autocompletion fields are data-driven and based on HTML5's datalist functionality. To use the provided autocompletion functionality, define the following attributes in your input field:
+Autocompletion fields are data-driven and based on jQuary-UI autocomplete. To use the provided autocompletion functionality, define the following attributes in your input field:
 * `data-ac="autocompletion source URL"`, e.g. `data-ac="/actor/autocomplete"`,
-* `name="database column name to update"`, e.g. `name="actor_id"`, and
-* `list="ajaxDatalist"`. This is what triggers the HTML5 datalist functionality - you don't need to care about the actual datalist location and content, because it's just a generic placeholder for Ajax content.
+* `name="database column name to update"`, e.g. `name="actor_id"`.
 
 By default, the autocompletion source is configured to return:
 
@@ -23,7 +22,7 @@ This is in fact not a problem for (correctly designed) in-place edited data, bec
 
 For example, to insert/change an actor from a visible input field:
 * `<input type="hidden" name="actor_id">`
-* `<input type="text" list="ajaxDatalist" data-ac="/actor/autocomplete" data-actarget="actor_id">`
+* `<input type="text" data-ac="/actor/autocomplete" data-actarget="actor_id">`
 
 Moreover, `data-actarget` is used to identify the visible input field for displaying validation error messages linked to the `name` of the hidden field.
 
