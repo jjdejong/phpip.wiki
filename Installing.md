@@ -157,4 +157,13 @@ The software is under development, so many changes can occur. To stay up to date
 * `git pull` and
 * `composer install`
 
-The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. Just run `php artisan migrate` in the root folder, which will apply the latest scripts.
+The database structure may be updated too, so you need to apply the new migration scripts in `database/migrations`. Just run the following in the root folder, which will apply the latest scripts:
+```
+php artisan migrate
+``` 
+
+## 3.4 Production
+In production, you don't need all the packages used for development. Run the following to delete those:
+```
+composer install --optimize-autoloader --no-dev
+```
