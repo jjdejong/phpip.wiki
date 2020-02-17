@@ -76,15 +76,15 @@ This frame gathers all the actors involved in the matter, grouped by roles. You 
 
 ![matter-actor](screenshots/Matter-actor.png)
 
-Clicking on the pen on the role row opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by children matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-drop the icon at left.
+Clicking on the pen in a role header opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by children matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-dropping the icon at left.
 
 ![matter-role](screenshots/Matter-role.png)
 
-A "+" sign next to a role name allows you to add an actor to the matter under that role. To add an actor with a new role, use the "Add Actor" button in the actor frame header.
+A "+" sign in a role header allows you to add an actor to the matter under that role. To add an actor with a new role, use the "Add Actor" button in the actor frame header.
 
 ### Titles
 
-In this place, you enter elements of the matter of these types:
+In this card, you may add various main descriptive items or attributes, like:
   * Title
   * Official title
   * Alt. title
