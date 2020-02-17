@@ -8,12 +8,12 @@ Upon logging in, you are directed to the dashboard. This page is also reached vi
 
 This dashboard shows the portfolio status and open tasks for **all users**, by default. Individual user portfolios can be selected by clicking on the corresponding users in the bottom left card.
 
-  * **Categories**
+  * **Categories:**
 The top left card shows the different matter categories in the portfolio, and the count in each. Click on a category to display the corresponding list of matters.
 
 From this card you can also create matters. Either click the "+" sign that appears next to a category when hovering the mouse over a category, or in the menu go to `Matters->New`.
 
-  * **Open Tasks / Open renewals**
+  * **Open Tasks/Renewals:**
 The most urgent open tasks are listed in the two cards on the right (renewals at the bottom, and tasks other than renewals at the top).
 
 Here you can check the tasks you wish to clear and set the date at which they are cleared.
@@ -30,7 +30,7 @@ Moreover, even if tasks are assigned by default to the matter responsible, tasks
 
 The system can be configured to automatically reassign specific tasks to specific users. This is set in the `default_responsible` and `use_matter_resp` fields of the [event_name table](Tables#event_name).
 
-  * **Users tasks**
+  * **Users tasks:**
 The bottom left card lists all the users who have open tasks (including reassigned tasks). The numbers represent the open tasks each user has. The date is the most urgent deadline.
 
 ## Matter List #
@@ -40,29 +40,29 @@ Clicking on "New" opens a popup window to create a new matter.
 
 ![matter-list](screenshots/Matter-list.png)
 
-  * **Case reference and UID**
+  * **Case reference and UID:**
 Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, read on.
 
 The "UID" column displays a unique "human-readable" identifier of the matter, which is the sequence formed by the case reference, the country code, the origin (another country code), the type (divisional, continuation...), and an eventual index. The last two or three elements will be null most of the time, and will thus not be displayed. See the [matter table](Tables#matter) details.
 
-  * **Filtering**
+  * **Filtering:**
 Note that you can type search terms in the "filter boxes" under the header names. The list will be dynamically updated to display only the matters that match the terms you type in the filter boxes. You can type terms in any number of filter boxes to further refine the displayed results - the conditions are ANDed. Except for the title field, the queries performed on the other fields are of the type "starts with...". The dates are therefore displayed in POSIX format (YYYY-MM-DD), so that you can easily filter by year and then month.
 
 If you wish to filter on a term at any position in a field, add the wild character "%" at the beginning of the term.
 
-  * **Show All/Show Containers**
-By default, the "Show All" option is checked. The whole portfolio is displayed (or all matters corresponding to the specific item you clicked in the "Matter" tab).
+  * **Show Containers:**
+By default, this button is not pressed. The whole portfolio is displayed (or all matters corresponding to the item you selected in the "Matters" menu).
 
-Selecting the "Show Containers" option displays only the container matters (identified in the list by the darker rows). A "container" is usually the first matter created in the family - this matter "contains" all the information that can be shared with later created matters in the same family, like the client, inventors, applicants, title...
+Pressing the "Show Containers" button displays only the container matters (identified in the list by the darker rows). A "container" is usually the first matter created in the family - this matter "contains" all the information that can be shared with later created matters in the same family, like the client, inventors, applicants, title...
 
-Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family may have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
+Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family could have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
 
-  * **Actor/Status View**
-By default, the display is in "Actor view" mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
+  * **Actor/Status View:**
+By default, the display is in "Actor View" mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
 
-The "Status" mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
+The "Status View" mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
 
-The "Status" column displays the last "status event" of the matter. Events you wish to show as "status events" are configured by setting the **status\_event** flag in the [event\_name table](Tables#event_name).
+The "Status" column displays the last "status event" of the matter. Events you wish to show as "status events" are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
 
 Clicking on a specific matter in the list opens a view of the matter's details in a new window or tab.
 
