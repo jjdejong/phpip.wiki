@@ -34,7 +34,7 @@ The system can be configured to automatically reassign specific tasks to specifi
 The bottom left card lists all the users who have open tasks (including reassigned tasks). The numbers represent the open tasks each user has. The date is the most urgent deadline.
 
 ## Matter List #
-This page is reached via the "Matter" tab on the top right navigation bar. The Matter tab offers several items, currently All, PAT (Patents), TM (Trademarks) and New. Each item encompasses related IP categories, i.e. PAT also contains provisional applications, utility models, etc., TM also contains designs, LTG also contains oppositions - this is configurable in the [matter\_category table](Tables#matter_category).
+This page is reached via the "Matters" menu on the top right navigation bar. The Matter menu offers several items, currently All, Patents, Trademarks, and New. Each item encompasses "similar" IP categories, i.e. Patents also contains provisional applications, utility models, etc., Trademarks also contains designs, Litigation also contains oppositions - this is configurable in the [matter_category table](Tables#matter_category).
 
 Clicking on "New" opens a popup window to create a new matter.
 
