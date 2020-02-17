@@ -136,14 +136,14 @@ You will find here a summary in English or in French of the matter to include in
 
 ### Clone Matter
 
-This action create a new matter with a copy of the data of the cloned matter, except events and tasks, and with a new caseref. This new matter claims the priority of the parent one.
+This action copies the current matter into a new one with a new caseref, and inserts a priority claim to the current matter. Can be used for creating a new family of matters claiming priority to an existing matter.
 
 ### New child
 
-This action create a new matter with the same caseref as the parent and inheriting data from it, like actors and classifiers. This action is provided for extension of a matter claiming the priority of the parent.
+This action creates a matter with the same caseref as the current matter and sets the current matter as the container. You can select whether the current matter is to be used for the priority claim (foreign filing under priority), or as a parent (divisional, continuation, but also PCT national phase and EP validation).
 
 ### Enter National Phase
 
-This action is provided for new matters after a PCT application and validations of a European patent. You can build a list of countries by adding them one by one. A default list is provided, but you can delete countries you are not interested for.
+This action is similar to "New child" with the "parent" option, but operates on a group of selected countries for PCT national phases and EP validations. The default group of countries for WO and EP (and other regional agreements) can be set in the `country` table.
 
 More to come...
