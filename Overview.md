@@ -1,39 +1,37 @@
 The user interface (UI) was designed to be intuitive. If something seems tedious, you are probably not doing it "naturally". Functions become available when you expect them and are just a click away. Many elements of the UI are clickable and give access to more detail and further functionality.
 
 
-## Home Page #
-Upon logging in, you are directed to the home page. This page is also reached via the "Home" tab on the top right navigation bar.
+## Home Page/Dashboard #
+Upon logging in, you are directed to the dashboard. This page is also reached via the "Dashboard" tab on the top right navigation bar.
 
 ![home-page](screenshots/Home-page.png)
 
-This home page shows your (the connected user's) personal portfolio status and open tasks.
+This dashboard shows the portfolio status and open tasks for **all users**, by default. Individual user portfolios can be selected by clicking on the corresponding users in the bottom left card.
 
   * **Categories**
-The top left box shows the different matter categories you have, and how many matters you have in each. Click in a category row to display the list of your matters.
+The top left card shows the different matter categories in the portfolio, and the count in each. Click on a category to display the corresponding list of matters.
 
-From this box you will also create new matters. Either click the "+" sign next to a category row and which appears when the mouse cursor hovers the row to add a new matter to that category, or click "Create matter".
+From this card you can also create matters. Either click the "+" sign that appears next to a category when hovering the mouse over a category, or in the menu go to `Matters->New`.
 
   * **Open Tasks / Open renewals**
-Your open tasks for the next year are listed in the two boxes on the right (renewals at the bottom, and tasks other than renewals at the top).
+The most urgent open tasks are listed in the two cards on the right (renewals at the bottom, and tasks other than renewals at the top).
 
 Here you can check the tasks you wish to clear and set the date at which they are cleared.
 
 Clicking on a matter reference opens the matter's detail view.
 
-Clicking on a task name brings up a dialog allowing you to see related tasks and edit them.
+Clicking on a task brings up a window allowing you to see related tasks and edit them.
 
-Users can select task types that they wish to follow more specifically, such as tasks requiring substantive work (drafting applications, responding to examiner actions...). Those tasks are displayed upon checking the button with the user's login.
+The "Everyone" tab displays all the tasks in the portfolio, independently of the users, so that any user can view the tasks of the others to cross-check the deadlines. (This system is meant to be transparent so that anyone can check that deadlines are met.)
 
-More specifically, all tasks connected to a matter are by default assigned to the user responsible for the matter and displayed when "All tasks" is checked. However, tasks can be individually reassigned to other users (through an **assigned\_to** field of the [task](Tables#task)).
+Users can view their own tasks by clicking their identifier in the "Users tasks" card.
 
-A task can in fact be reassigned to any user. Thus reassigned tasks will appear in that "Everyone" list and user's list.
+Moreover, even if tasks are assigned by default to the matter responsible, tasks can be individually assigned to specific users through an `assigned_to` field of the [task](Tables#task). Those tasks are displayed selectively upon clicking the tab with the user's identifier (for the logged-in user), and are also displayed when clicking on a user in the "Users tasks" card. So, for instance, all renewal tasks may be assigned to a renewal manager who is not the matter responsible.
 
-The system can be configured to automatically reassign specific tasks to specific users (such as administrative tasks) or to the matter's responsible user (so that they display in the user's list). This is set in the **default\_responsible** and **use\_matter\_resp** fields of the [event\_name table](Tables#event_name).
+The system can be configured to automatically reassign specific tasks to specific users. This is set in the `default_responsible` and `use_matter_resp` fields of the [event_name table](Tables#event_name).
 
-  * **Users' tasks**
-The bottom left box lists all the users who have open tasks (including reassigned tasks). The numbers represent the open tasks each user has. The date is the most urgent deadline.
-
-Clicking on a user name switches to that user's personal home page, so that anyone can view anyone's tasks. (This system is meant to be transparent so that anyone can check that deadlines are met.)
+  * **Users tasks**
+The bottom left card lists all the users who have open tasks (including reassigned tasks). The numbers represent the open tasks each user has. The date is the most urgent deadline.
 
 ## Matter List #
 This page is reached via the "Matter" tab on the top right navigation bar. The Matter tab offers several items, currently All, PAT (Patents), TM (Trademarks) and New. Each item encompasses related IP categories, i.e. PAT also contains provisional applications, utility models, etc., TM also contains designs, LTG also contains oppositions - this is configurable in the [matter\_category table](Tables#matter_category).
