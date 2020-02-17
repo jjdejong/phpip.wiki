@@ -94,15 +94,16 @@ In this card, you may add various main descriptive items or attributes, like:
 
 ### Status and events
 
-The "Status" frame displays the main events related to the matter, with its name, its date and optionnaly information like number. The filing, publication and grant numbers, when available, link to the application information in Espacenet. Only events which are status events are displayed in this frame. Events you wish to show as "status events" are configured by setting the **status\_event** flag in the [event\_name table](Tables#event_name).
-By clicking on the three points column, you open a popup window which contains all the events. You can edit them or add a new one. When the window is closed, rules to connect new tasks are processed and the tasks frame is updated according to modified or added events.
+The "Status" card displays the main events related to the matter, with name, date and optional information like a number. The filing, publication and grant numbers, when available, link to the application information in Espacenet. Only events which are _status events_ are displayed in this card. Events you wish to show as _status events_ are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
+
+By clicking on the card header, a window opens which contains all the events. You can edit them or add new ones there. When an event is added, a set of rules is evaluated to generate tasks based on the new event, and the tasks card is updated accordingly.
 
 ![matter-events](screenshots/Events-list.png)
 
 
 ### Tasks
 
-The "Open tasks" frame displays the tasks which are not yet marked as done. Each task is linked to an event and is created either according to rules after the creation of the related events, or freely by you. The task has a name selected in a list from [event\_name table](Tables#event_name).
+The "Open Tasks" card displays the pending tasks. Each task is considered as triggered by an event and it is created either automatically according to predefined rules, or freely by the user. The task has a name selected in a list from [event\_name table](Tables#event_name).
 By clicking on the three points column, you open a popup window which contains all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
 
 ![matter-tasks](screenshots/Tasks-list.png)
@@ -126,12 +127,6 @@ This field can contain any text.
 
 This frame contains all the matters related to the same family. They are designed with the suffix comprising the country, the origin and the index, and can be clicked to open the related page.
 
-### Copy summary
-
-You will find here a summary in English or in French of the matter to include in correspondence about this matter. The content goes in your clipboard.
-
-![summary](screenshots/Summary.png)
-
 ## Matter actions
 
 ### Clone Matter
@@ -145,5 +140,12 @@ This action creates a matter with the same caseref as the current matter and set
 ### Enter National Phase
 
 This action is similar to "New child" with the "parent" option, but operates on a group of selected countries for PCT national phases and EP validations. The default group of countries for WO and EP (and other regional agreements) can be set in the `country` table.
+
+### Copy summary
+
+You will find here a summary in English or in French of the matter to include in correspondence about this matter. The content goes in your clipboard.
+
+![summary](screenshots/Summary.png)
+
 
 More to come...
