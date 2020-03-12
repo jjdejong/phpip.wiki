@@ -171,9 +171,7 @@ Contains the full names of events and tasks, and other information.
 
   * _use\_matter\_resp_: used for tasks. Flag indicating that the matter responsible user is by default inserted in the _assigned\_to_ field of the task. Useful for identifying tasks that the matter responsible wishes to track specifically under the "Mine" list of his home page.
 
-  * _unique_: flag indicating that the event can only appear once in a matter. For tasks, means that only one task calculated with the same rule (same _rule\_used_) can exist in the matter.
-
-  * _uqtrigger_: flag for tasks, indicating that multiple tasks of this type in a same matter must share the same trigger event. This flag was added for situations where there is a task set by default for all countries (for\_country=null), and the same type of task set for specific countries, with a different trigger event. Then, if the countries of the matter and the task match, the country specific task is taken instead of the default task.
+  * _unique_: (not implemented) flag indicating that the event can only appear once in a matter. For tasks, means that only one task calculated with the same rule (same _rule\_used_) can exist in the matter.
 
   * _killer_: flag indicating that the event terminates the life cycle of the matter. Sets the **matter.dead** flag, whereby all pending tasks are no longer tracked and no further tasks are triggered in the matter.
 
