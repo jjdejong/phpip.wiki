@@ -18,11 +18,17 @@ The countries where the grant is the start event and the filing is the anniversa
 
 ## Later Docketed Patents
 
-For patents created at a later time, such as a transferred patent portfolio, past renewals are generated up to 7 months back from the date of docketing, to cover the grace period. Older annuities are not generated. 
+For patents created at a later time, such as a transferred patent portfolio, past renewals are generated up to 6 months back from the date of docketing, to cover the grace period. Older annuities are not generated.
+
+**For patents that are managed from the start, the system relies on the matters and events being entered prior to the expected deadlines.**
 
 ## EP Validations
 
 The above rule is also applied when creating an EP validation, where it will be necessary to manage where the next renewal is to be paid (at the EPO or in the country of validation).
+
+## PCT National Phases
+
+Past renewals are generated up to 19 months back, covering the case of direct PCT filings that are nationalized at 31 months and where the first renewal to pay is for the second year.
 
 ## Divisional Applications
 
