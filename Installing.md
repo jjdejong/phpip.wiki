@@ -14,6 +14,8 @@ sudo ./install-phpip-bionic.sh
 ```
 You may then skip the rest of the below instructions up to the "Upgrading" section. If something doesn't work, check the below details.
 
+**You can only execute this script once, on a freshly installed Ubuntu system. If it fails, you need to finish the installation manually from the point at which it failed, using the instructions below.**
+
 # 1. Installing the required packages #
 
 Make sure your software is up to date and you have the universe repository enabled. In a console, type:
