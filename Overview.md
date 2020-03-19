@@ -40,28 +40,31 @@ Clicking on "New" opens a popup window to create a new matter.
 
 ![matter-list](screenshots/Matter-list.png)
 
-  * **Case reference and UID:**
+  * **Case reference and UID**
+
 Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, this is done automatically.
 
 The "UID" column displays a unique "human-readable" identifier of the matter, which is the sequence formed by the case reference, the country code, the origin (another country code), the type (divisional, continuation...), and an eventual index. The last two or three elements will be null most of the time, and will thus not be displayed. See the [matter table](Tables#matter) details.
 
-  * **Filtering:**
+  * **Filtering**
+
 Note that you can type search terms in the "filter boxes" under the header names. The list will be dynamically updated to display only the matters that match the terms you type in the filter boxes. You can type terms in any number of filter boxes to further refine the displayed results - the conditions are ANDed. Except for the title field, the queries performed on the other fields are of the type "starts with...". The dates are therefore displayed in POSIX format (YYYY-MM-DD), so that you can easily filter by year and then month.
 
 If you wish to filter on a term at any position in a field, add the wild character "%" at the beginning of the term.
 
-  * **Show Containers:**
+  * **Show Containers**
+
 By default, this button is not pressed. The whole portfolio is displayed (or all matters corresponding to the item you selected in the "Matters" menu).
 
 Pressing the "Show Containers" button displays only the container matters (identified in the list by the darker rows). A "container" is usually the first matter created in the family - this matter "contains" all the information that can be shared with later created matters in the same family, like the client, inventors, applicants, title...
 
 Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family could have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
 
-  * **Include Dead:**
+  * **Include Dead**
 
 By default, this button is not pressed, whereby the list hides all dead families. If a family still has live matters, then the dead matters are also shown. Press the button if you wish to see the dead families.
 
-  * **Actor/Status View:**
+  * **Actor/Status View**
 
 By default, the display is in **Actor View** mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
 
