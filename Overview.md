@@ -57,13 +57,15 @@ Pressing the "Show Containers" button displays only the container matters (ident
 
 Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family could have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
 
-  * **Include Dead**
+  * **Include Dead:**
+
 By default, this button is not pressed, whereby the list hides all dead families. If a family still has live matters, then the dead matters are also shown. Press the button if you wish to see the dead families.
 
   * **Actor/Status View:**
-By default, the display is in "Actor View" mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
 
-The "Status View" mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
+By default, the display is in **Actor View** mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
+
+The **Status View** mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
 
 The "Status" column displays the last "status event" of the matter. Events you wish to show as "status events" are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
 
