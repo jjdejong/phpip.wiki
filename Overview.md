@@ -41,7 +41,7 @@ Clicking on "New" opens a popup window to create a new matter.
 ![matter-list](screenshots/Matter-list.png)
 
   * **Case reference and UID:**
-Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, read on.
+Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, this is done automatically.
 
 The "UID" column displays a unique "human-readable" identifier of the matter, which is the sequence formed by the case reference, the country code, the origin (another country code), the type (divisional, continuation...), and an eventual index. The last two or three elements will be null most of the time, and will thus not be displayed. See the [matter table](Tables#matter) details.
 
@@ -56,6 +56,9 @@ By default, this button is not pressed. The whole portfolio is displayed (or all
 Pressing the "Show Containers" button displays only the container matters (identified in the list by the darker rows). A "container" is usually the first matter created in the family - this matter "contains" all the information that can be shared with later created matters in the same family, like the client, inventors, applicants, title...
 
 Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family could have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
+
+  * **Include Dead**
+By default, this button is not pressed, whereby the list hides all dead families. If a family still has live matters, then the dead matters are also shown. Press the button if you wish to see the dead families.
 
   * **Actor/Status View:**
 By default, the display is in "Actor View" mode. This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
@@ -94,7 +97,11 @@ In this card, you may add various main descriptive items or attributes, like:
 
 ### Status and events
 
-The "Status" card displays the main events related to the matter, with name, date and optional information like a number. The filing, publication and grant numbers, when available, link to the application information in Espacenet. Only events which are _status events_ are displayed in this card. Events you wish to show as _status events_ are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
+The "Status" card displays the main events related to the matter, with name, date and optional information like a number. 
+
+The filing, publication and grant numbers, when available, link to the application information in Espacenet. Make sure you format the numbers correctly, preferably in EPODOC format, for this functionality to work correctly (however, do not enter the country code with the number, since that is added automatically). 
+
+Only events which are _status events_ are displayed in this card. Events you wish to show as _status events_ are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
 
 By clicking on the card header, a window opens which contains all the events. You can edit them or add new ones there. When an event is added, a set of rules is evaluated to generate tasks based on the new event, and the tasks card is updated accordingly.
 
@@ -103,8 +110,9 @@ By clicking on the card header, a window opens which contains all the events. Yo
 
 ### Tasks
 
-The "Open Tasks" card displays the pending tasks. Each task is considered as triggered by an event and it is created either automatically according to predefined rules, or freely by the user. The task has a name selected in a list from [event\_name table](Tables#event_name).
-By clicking on the three points column, you open a popup window which contains all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
+The "Open Tasks" card displays the pending tasks. Each task is considered as triggered by an event and it is created either automatically according to predefined rules, or freely by the user. The task has a name selected in a list from [event\_name table](Tables#event_name), available from the menu under "Tables->Event names".
+
+By clicking on the card, you open a popup window which contains all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
 
 ![matter-tasks](screenshots/Tasks-list.png)
 
