@@ -47,6 +47,8 @@ Contains the full names of categories.
 ## country ##
 Contains the two and three character ISO codes of the countries, the full names in German, English and French, and the number codes. There are two additional fields, _ep_ and _wo_, which are flags indicating that the country is a default pick-list element in nationalizing an EP application and a WO application, respectively.
 
+For the fields `renewal_xx`, check [these explanations](https://github.com/jjdejong/phpip/wiki/Renewal-Generation#the-country-table).
+
 
 ## actor ##
 The field names are self-explanatory, except maybe:
