@@ -50,7 +50,9 @@ A special note here on the "Refers to" field (`alt_matter_id` column) of the eve
 
 Is also the basis of date calculations in some tasks triggered by the "Filed" event.
 
-Here, the "Refers to" field will designate the parent matter, so that the event date is synchronized with the filing date of the parent matter.
+Here, the "Refers to" field will designate the parent matter, so that the event date is synchronized with the filing date of the parent matter. 
+
+(In fact, the "Refers to" field can be used in any event to synchronize the event date with the filing date of the referenced matter.)
 
 * **Expiry**
 
