@@ -26,30 +26,32 @@ These track the various steps forming the file history of a matter, such as "Fil
 
 Some events are "status events" (such as "Filed", "Published", "Granted").
 
+Some events are "killer" events (such as "Abandoned", "Expiry", "Transferred"), meaning that the matter becomes inactive when such an event is inserted, and that tasks are no longer generated nor followed in the Dashboard for the matter.
+
 Events may generate tasks, either attached manually by the user to the events, or generated automatically from the `task_rules` table.
+
+Check how events are handled in the UI in the [corresponding section](Overview#status-and-events) of the Overview.
 
 ### Special events
 
-The following events are an integral part of the database engine and they should not be changed in the `event_name` table.
+The following events are an integral part of the database engine and they should not be altered (especially their codes in the `event_name` table).
 
-* **Filed**. 
+* **Filed, Granted**. 
 
-Triggers many tasks and is the basis of many date calculations, such as expiry and renewals.
+Trigger many tasks and are the basis of many date calculations, such as expiry and renewals.
 
 * **Priority Claim**. 
 
-Is the basis of date calculations in tasks that are not triggered by this event itself, but by the "Filed" event.
+Is the basis of date calculations in some tasks that are not triggered by this event itself, but by the "Filed" event.
 
-A special note here on the "Refers to" field (or `alt_matter_id` column) of the event: this field designates the matter on which the priority claim is based. The effect is that the "Priority Claim" event date is synchronized with the filing date of the designated matter.
+A special note here on the "Refers to" field (`alt_matter_id` column) of the event: this field designates the matter on which the priority claim is based. The effect is that the "Priority Claim" event date is synchronized with the filing date of the designated matter.
 
 * **Parent Filed**
 
-Is also the basis of date calculations in tasks triggered by the "Filed" event.
+Is also the basis of date calculations in some tasks triggered by the "Filed" event.
 
-Here, the "Refers to" field will designate the parent matter, to synchronize with the filing date of the parent matter.
+Here, the "Refers to" field will designate the parent matter, so that the event date is synchronized with the filing date of the parent matter.
 
 * **Expiry**
 
-
-
-Check how events are handled in the UI in the [corresponding section](Overview#status-and-events) of the Overview.
+This event is actually used as a task for calculating the expiry date, but it is not inserted as a task in the matter. The calculated expiry date is inserted in the matter's "Expiry" field. When the expiry date is effectively reached, the "Expiry" event is inserted in the matter.
