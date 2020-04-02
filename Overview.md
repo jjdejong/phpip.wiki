@@ -92,7 +92,7 @@ A "+" sign in a role header allows you to add an actor to the matter under that 
 
 ### Titles
 
-In this card, you may add various main descriptive items or attributes, like:
+In this card, various main descriptive items or attributes can be added, like:
   * Title
   * Official title
   * Alt. title
@@ -104,27 +104,29 @@ In this card, you may add various main descriptive items or attributes, like:
 
 The "Status" card displays the main events related to the matter, with name, date and optional information like a number. 
 
-The filing, publication and grant numbers, when available, link to the application information in Espacenet. Make sure you format the numbers correctly, preferably in EPODOC format, for this functionality to work correctly (however, do not enter the country code with the number, since that is added automatically). 
+Events have standard names defined in the [`event_name` table](Tables#event_name), available from the menu under "Tables->Event names".
 
-Only events which are _status events_ are displayed in this card. Events you wish to show as _status events_ are configured by setting the `status_event` flag in the [event_name table](Tables#event_name).
+The filing, publication and grant numbers, when available, link to the application information in Espacenet. Make sure the entered numbers are consistently formatted, preferably in EPODOC format, for this functionality to work correctly (however, do not enter the country code with the number, since that is added automatically). 
 
-By clicking on the card header, a window opens which contains all the events. You can edit them or add new ones there. When an event is added, a set of rules is evaluated to generate tasks based on the new event, and the tasks card is updated accordingly.
+Only events which are _status events_ are displayed in this card. Events that should be shown as _status events_ are configured by setting the `status_event` flag in the [`event_name` table](Tables#event_name).
+
+By clicking on the card header, a modal window opens which contains all the events. Here, events can be edited or created, but not deleted (see "Tasks" below). When an event is created, a set of rules is evaluated to generate tasks based on the new event, and the "Open Tasks" card is updated accordingly. Changing an event date will cause recalculation of the the attached tasks.
 
 ![matter-events](screenshots/Events-list.png)
 
-
 ### Tasks
 
-The "Open Tasks" card displays the pending tasks. Each task is considered as triggered by an event and it is created either automatically according to predefined rules, or freely by the user. The task has a name selected in a list from [event\_name table](Tables#event_name), available from the menu under "Tables->Event names".
+The "Open Tasks" card displays the pending tasks.
 
-By clicking on the card, you open a popup window which contains all the tasks, grouped by events. You can edit them or add a new one. You can also delete an event.
+Tasks also have standard names defined in the [`event_name` table](Tables#event_name), available from the menu under "Tables->Event names". To differentiate tasks from events, task names are identified by setting an `is_task` flag in this table.
+
+By clicking on the card, a modal window opens which show all tasks, grouped by events. Here the tasks can be closed, edited, created or deleted. This is also where events can be deleted, and where any attached tasks that will also be deleted are visible.
 
 ![matter-tasks](screenshots/Tasks-list.png)
 
 ### Renewals
 
-By default, patent renewals tasks are recorded only for France and European applications. You can add rules for other countries.
-By clicking on the three points column, you can mark a renewal as done, or edit the cost and the fee.
+The three most urgent pending renewals are shown in the "Renewal Due" card. Clicking on the card opens a modal window showing all renewals, where they may be cleared, edited, or deleted.
 
 ![renewals](screenshots/Renewals-list.png)
 
@@ -138,7 +140,7 @@ This field can contain any text.
 
 ### Related matters
 
-This frame contains all the matters related to the same family. They are designed with the suffix comprising the country, the origin and the index, and can be clicked to open the related page.
+This card shows all the matters related to the same family. They are designated with the suffix including the country, the origin and the index, and can be clicked to open the related page.
 
 ## Matter actions
 
