@@ -18,6 +18,8 @@ A task is composed of:
 
 A task is necessarily triggered by an event, thus, each task is attached to its triggering event. Several tasks can be attached to a single event. If an event is deleted, the attached tasks are also deleted.
 
+Tasks may be generated automatically from events by rules defined in the [`task_rules` table](Tables#task_rules), which is accessible to an administrator from the menu Tables->Rules. The `task_rules` table comes populated with many useful rules that can be adapted or complemented.
+
 For further details check the [task table description](Tables#task) and check how tasks are handled in the UI in the [corresponding section](Overview#tasks) of the Overview.
 
 ## Events
@@ -27,8 +29,6 @@ These track the various steps forming the file history of a matter, such as "Fil
 Some events are "status events" (such as "Filed", "Published", "Granted").
 
 Some events are "killer" events (such as "Abandoned", "Expiry", "Transferred"), meaning that the matter becomes inactive when such an event is inserted, and that tasks are no longer generated nor followed in the Dashboard for the matter.
-
-Events may generate tasks, either attached manually by the user to the events, or generated automatically from the `task_rules` table.
 
 Check how events are handled in the UI in the [corresponding section](Overview#status-and-events) of the Overview.
 
