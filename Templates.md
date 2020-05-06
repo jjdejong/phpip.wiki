@@ -17,6 +17,7 @@ The application provides several ways for email creation:
 
 - **From matter**: near `Summaries`, `Email` provides two buttons `EN` and `FR` which allow to display a modal window listing all template members in respectively English and French languages. A list of parties having email address precedes the list of templates and you have to check at least one of them to prepare the email. The list can be filtered on each column to facilitate the choice of the template. Each line of the list has a button "Prepare" which call your favorite messaging client to create an email draft populated with information from the template merged with information from the matter file. Note that templates provided with fields from event or task will throw an error if acceded from this way.
 - **From events window**: if template is associated to the kind of event in the list, a button with a letter icon is displayed. Acting it will display the list of all members in the classes associated. These list is similar to the previous one.
+- **From tasks window**: if template is associated to the kind of task in the list, a button with a letter icon is displayed. Acting it will display the list of all members in the classes associated. These list is similar to the previous one.
 
 # Building template #
 
