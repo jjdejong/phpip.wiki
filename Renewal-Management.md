@@ -8,6 +8,8 @@ Access the tool from the menu `Matters->Manage renewals`.
 
 Different steps are accessible. At each step, specific action buttons below the step tabs are proposed. At each step, a contextual list of renewal tasks is displayed. Actions are performed on selected renewals.
 
+When an email is sent, address of all actors with "Contact" role from the last matter in renewals list are used if at least one exists. If not, the email of the client is used.
+
 ## First call ##
 
 The available actions are `Send` (for sending first call emails directly from the application) or `Clear as sent` (for simply clearing the renewals as being notified by other means). After sending or clearing, the renewals are transferred to step `Reminder`. 
@@ -89,5 +91,5 @@ They use the variables:
 - `$instruction_date`
 - `$renewals` to iterate for renewals;
 - `$validity_date`
-- `total_ht`: total without VAT;
-- `total`: total with VAT.
+- `$total_ht`: total without VAT;
+- `$total`: total with VAT.
