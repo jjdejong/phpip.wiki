@@ -12,46 +12,46 @@ When an email is sent, address of all actors with "Contact" role from the last m
 
 ## First call ##
 
-The available actions are `Send call email` (for sending first call emails directly from the application) or `Call sent manually` (for simply clearing the renewals as being notified by other means). After sending or clearing, the renewals are transferred to step `Reminder`. 
+The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for simply clearing the renewals as being notified by other means). After sending or clearing, the renewals are transferred to step `Reminder`. 
 
 The cost values used in the emails are taken from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in in the matter.
 
 ## Reminder ##
 
 The available actions are:
-- `Send reminder email` to send reminder calls by email directly from the application. Only the subject of the message is changed, the content is still the same as the first call email.
-- `Send last reminder email` to send a reminder just before the due date. After this action, the renewals are tagged with `grace period`. The cost values are issued from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter, but the `fees` or `fee_reduced` value is changed with the `fee_factor` from the configuration file (`/config/renewal.php`).
-- `Payment order received` to mark that instructions have been received to pay. The renewals are then transferred to the `Payment` step.
-- `Abandon` to mark that instructions have been received to abandon the case. The renewals are then transferred to the `Abandoned` step and marked as done.
-- `Lapsed` to mark that the Office has declared the case as lapsed, without received instructions. Tasks are then transferred to the `Closed` step.
+- **Send reminder email** to send reminder calls by email directly from the application. Only the subject of the message is changed, the content is still the same as the first call email.
+- **Send last reminder email** to send a reminder just before the due date. After this action, the renewals are tagged with `grace period`. The cost values are issued from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter, but the `fees` or `fee_reduced` value is changed with the `fee_factor` from the configuration file (`/config/renewal.php`).
+- **Payment order received** to mark that instructions have been received to pay. The renewals are then transferred to the `Payment` step.
+- **Abandon** to mark that instructions have been received to abandon the case. The renewals are then transferred to the `Abandoned` step and marked as done.
+- **Lapsed** to mark that the Office has declared the case as lapsed, without received instructions. Tasks are then transferred to the `Closed` step.
 
 ## Payment ##
 
-- `Download XML order to pay` produces an XML file that can be uploaded to office portals.
-- `Paid` is used when the payment or the order to pay is achieved with external means or with the previous XML file. This action is used also when an order has been generated. The renewals are added in both cases to the `Invoicing` step and the `Receipts` step.
+- ****Download XML order to pay**** produces an XML file that can be uploaded to office portals.
+- **Paid** is used when the payment or the order to pay is achieved with external means or with the previous XML file. This action is used also when an order has been generated. The renewals are added in both cases to the `Invoicing` step and the `Receipts` step.
 
 Any of theses actions sets the renewals as `done`.
 
 ## Receipts  ##
 
-- `Official receipts received` tracks the receipts issued by the Office. The renewals are transferred to `Receipts received`.
+- **Official receipts received** tracks the receipts issued by the Office. The renewals are transferred to `Receipts received`.
 
 ## Receipts received ##
 
-- `Receipts sent` tracks the receipts sent to the client. The renewals are then transferred to `Closed`.
+- **Receipts sent** tracks the receipts sent to the client. The renewals are then transferred to `Closed`.
 
 ## Abandoned ##
 
-- `Lapse` tracks lapse communications from the Office.
+- **Lapse** tracks lapse communications from the Office.
 
 ## Lapsed ##
 
-- `Lapse communication sent` tracks that the communication from the Office has been sent to the client. There are no more actions and the renewals go to the `Closed` step.
+- **Lapse communication sent** tracks that the communication from the Office has been sent to the client. There are no more actions and the renewals go to the `Closed` step.
 
 ## Invoicing ##
 
-- `Invoice` generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step. The cost values are taken from the `fees` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter. When `grace period` is checked and the due date is not past, `fee_factor` is applied. When the due date is past the done date, the cost values are taken from the `fees_sup` and `cost_sup` columns of the `fees` table, or from the `fee_sup_reduced` and `cost_sup_reduced` columns when the classifier "SME status" is present in the matter.
-- `Invoiced` is used to mark renewals invoiced by other means.
+- **Invoice** (when not disabled) generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step. The cost values are taken from the `fees` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter. When `grace period` is checked and the due date is not past, `fee_factor` is applied. When the due date is past the done date, the cost values are taken from the `fees_sup` and `cost_sup` columns of the `fees` table, or from the `fee_sup_reduced` and `cost_sup_reduced` columns when the classifier "SME status" is present in the matter.
+- **Invoiced** is used to mark renewals invoiced by other means.
 
 ## Invoiced ##
 
