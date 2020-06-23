@@ -14,7 +14,7 @@ When an email is sent, address of all actors with "Contact" role from the last m
 
 The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for simply clearing the renewals as being notified by other means). After sending or clearing, the renewals are transferred to step `Reminder`. 
 
-The cost values used in the emails are taken from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in in the matter.
+The cost values used in the emails are taken from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when all applicants in the matter are small entity.
 
 ## Reminder ##
 
