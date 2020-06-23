@@ -12,7 +12,11 @@ When an email is sent, address of all actors with "Contact" role from the last m
 
 ## First call ##
 
-The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for simply clearing the renewals as being notified by other means). After sending or clearing, the renewals are transferred to step `Reminder`. 
+The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for simply clearing the renewals as being notified by other means). 
+
+The emails can be configured to be sent either directly to the client and/or contacts, or to the connected phpIP user for review. This is set by the `mail_recipient` parameter in the configuration file (`/config/renewal.php`). See below.
+
+After sending or clearing, the renewals are transferred to step `Reminder`. 
 
 The cost values used in the emails are taken from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when all applicants in the matter are small entity.
 
@@ -51,6 +55,7 @@ Any of theses actions sets the renewals as `done`.
 ## Invoicing ##
 
 - **Invoice** (when not disabled) generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step. The cost values are taken from the `fees` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter. When `grace period` is checked and the due date is not past, `fee_factor` is applied. When the due date is past the done date, the cost values are taken from the `fees_sup` and `cost_sup` columns of the `fees` table, or from the `fee_sup_reduced` and `cost_sup_reduced` columns when the classifier "SME status" is present in the matter.
+- **Export all** exports all the renewals in the tab with additional information for merging with standard letters, for instance. The captions of the exported table are defined by the `captions` parameter in `/config/renewal.php`.
 - **Invoiced** is used to mark renewals invoiced by other means.
 
 ## Invoiced ##
@@ -75,7 +80,7 @@ Some settings are included in the file `/config/renewal.php`. The syntax is that
   - `fee_factor`: factor applied to fees for late instructions;
   - `before`: in days before the due date, delay to consider instructions as late,
   - `before_last`: in days before the due date, delay to ask for last limit instruction.
-- `invoice`: set `backend` to `dolibarr` if you are using Dolibarr.
+- `invoice`: set `backend` to `dolibarr` if you are using Dolibarr. Modify `captions` to your needs.
 - `xml`: used to configure xml files for orders according to EPO-batch-payment.dtd https://www.epo.org/law-practice/legal-texts/official-journal/2015/etc/se3/p75.html. The setting has `header` and `footer`, and fees will be inserted between them. It has also `EP_Deposit` and `FR_Deposit` tags to include the Office deposit account to debit. The following items will be replaced:
   - NAME: the user name
   - TRANSACTION: the date
