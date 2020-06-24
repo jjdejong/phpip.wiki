@@ -69,9 +69,11 @@ Each action is logged. Logs can be viewed via the URL `/logs`. Lines can be filt
 
 ## General ##
 
-Some settings are included in the file `/config/renewal.php`. The syntax is that of a PHP array. The array is subdivided in several sections
+General settings are included in the file `/config/renewal.php`. En example configuration file is provided (`renewal.php.example`) that you can copy to `renewal.php` and tailor to your needs according to the following.
+
+The syntax is that of a PHP array. The array is subdivided in several sections:
 - `general`:
-  - `paginate` set the number of lines in the page listing renewals.
+  - `paginate` set the number of lines in the pages listing renewals.
   - `mail_recipient`: set to `client` for sending immediately to the client and contacts, or to anything else to send the emails to yourself for inspection before resending.
   - `vat_column`: set to 0 if you don't want to see the prices including VAT in the emails.
 - `api`: used to specify access to the Dolibarr API, allowing invoicing. If another tool is used for invoicing, the `invoice` method of RenewalController.php is to be changed.
@@ -81,22 +83,21 @@ Some settings are included in the file `/config/renewal.php`. The syntax is that
   - `before`: in days before the due date, delay to consider instructions as late,
   - `before_last`: in days before the due date, delay to ask for last limit instruction.
 - `invoice`: set `backend` to `dolibarr` if you are using Dolibarr. Modify `captions` to your needs.
-- `xml`: used to configure xml files for orders according to EPO-batch-payment.dtd https://www.epo.org/law-practice/legal-texts/official-journal/2015/etc/se3/p75.html. The setting has `header` and `footer`, and fees will be inserted between them. It has also `EP_Deposit` and `FR_Deposit` tags to include the Office deposit account to debit. The following items will be replaced:
-  - NAME: the user name
-  - TRANSACTION: the date
-  - DEPOSIT: the account according to the office/country
-  - TOTAL: the total fee amount in the transaction
-  - COUNT: the number of transactions
-
+- `xml`: used to configure XML files for orders according to [EPO-batch-payment.dtd](https://www.epo.org/law-practice/legal-texts/official-journal/2015/etc/se3/p75.html). 
+  - `body` contains a skeleton XML template that will be completed with data by the back-end at run-time. If you want your company to appear as the sender in the final XML file, set the `COMPANY_NAME` variable in the `.env` file (as suggested in the .`env.example` file). Otherwise the connected phpIP user will appear as the sender. (Whenever you change the `.env` file in production, you should run `php artisan config:cache` to reload the settings.)
+  - `EP_Deposit` and `FR_Deposit` define the Office deposit accounts to debit.
+  
 Note that the payment portals of different offices will ignore some of these fields.
 
 ## Email templates ##
 
-Laravel's emailing backend is used for sending emails. Refer to Laravel configuration according to your infrastructure for settings.
+Laravel's mail back-end is used for sending emails, which is configured using the `/config/mail.php` file and settings in the `.env` file. Refer to Laravel's documentation for further details about setting up the mail back-end.
 
-The message bodies of the emails are generated from a blade template `renewalCall.blade.php` stored in `resources/views/email`.
+The emails are generated from a blade template `renewalCall.blade.php` stored in `/resources/views/email`.
 
-They use the variables:
+The message bodies and subjects themselves are stored under class `sys_renewals` in the `template_members` table, accessible through the menu `Tables->Email template members`. Three different emails are required, having categories `firstcall`, `lastcall`, and `warncall`. Examples are provided in French. The email language is selected by the `language` field of the client or contact actor, when set. If no language is set, the system will use the current locale (French by default), that you can override by setting the `APP_LOCALE` variable in the `.env` file.
+
+The following variables are exported to the blade template:
 - `$dest` for greetings;
 - `$instruction_date`
 - `$renewals` to iterate for renewals;
