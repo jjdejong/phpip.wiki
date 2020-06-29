@@ -48,11 +48,15 @@ A special note here on the "Refers to" field (`alt_matter_id` column) of the eve
 
 * **Parent Filed**
 
-Is also the basis of date calculations in some tasks triggered by the "Filed" event.
+Created automatically in EP and PCT national phases. Tracks the filing number of the parent EP or PCT.
 
 Here, the "Refers to" field will designate the parent matter, so that the event date is synchronized with the filing date of the parent matter. 
 
 (In fact, the "Refers to" field can be used in any event to synchronize the event date with the filing date of the referenced matter.)
+
+* **Entered**
+
+Tracks the actual filing date of child matters, especially divisionals and continuations. Is created with the current date that needs to be changed to the correct date.
 
 * **Expiry**
 
