@@ -150,7 +150,7 @@ This action copies the current matter into a new one with a new caseref, and ins
 
 ### New child
 
-This action creates a matter with the same caseref as the current matter and sets the current matter as the container. You can select whether the current matter is to be used for the priority claim (foreign filing under priority), or as a parent (divisional, continuation, but also PCT national phase and EP validation).
+This action creates a matter with the same caseref as the current matter and sets the current matter as the container. You can select whether the current matter is to be used for the priority claim (foreign filing under priority), or as a parent (divisional, continuation). For PCT national phases and EP validations (or other regional phase validations), it is preferable to use `Enter national phase`, below, but you could also use `New child` for individual cases.
 
 ### Enter National Phase
 
