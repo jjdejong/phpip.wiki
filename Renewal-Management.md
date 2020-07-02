@@ -62,7 +62,11 @@ Any of theses actions sets the renewals as `done`.
 
 ## Invoiced ##
 
-This step displays the list of invoiced renewals. There are no other actions.
+This step displays the list of invoiced renewals. Use the `Paid` button to track the payments - this will transfer the renewals to the **Invoices paid** step, where they remain archived.
+
+## Invoices paid ##
+
+The paid renewals are archived here.
 
 # Logs #
 Each action is logged. Logs can be viewed via the URL `/logs`. Lines can be filtered by job, client, date, case number or user.
