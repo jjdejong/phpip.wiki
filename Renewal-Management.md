@@ -4,7 +4,7 @@ This part of the application manages calls to renew IP titles. It consists of tw
 
 # Usage #
 
-Access the tool from the menu `Matters->Manage renewals`.
+Access the tool from the menu `Tools->Manage renewals`.
 
 Different steps are accessible. At each step, specific action buttons below the step tabs are proposed. At each step, a contextual list of renewal tasks is displayed. Actions are performed on selected renewals. 
 
@@ -101,7 +101,7 @@ Laravel's mail back-end is used for sending emails, which is configured using th
 
 The emails are generated from a blade template `renewalCall.blade.php` stored in `/resources/views/email`.
 
-The message bodies and subjects themselves are stored under class `sys_renewals` in the `template_members` table, accessible through the menu `Tables->Email template members`. Three different emails are required, having categories `firstcall`, `lastcall`, and `warncall`. Examples are provided in French. The email language is selected by the `language` field of the client or contact actor, when set. If no language is set, the system will use the current locale (French by default), that you can override by setting the `APP_LOCALE` variable in the `.env` file.
+The message bodies and subjects themselves are stored under class `sys_renewals` in the `template_members` table, accessible through the menu `Tools->Email template members`. Three different emails are required, having categories `firstcall`, `lastcall`, and `warncall`. Examples are provided in French. The email language is selected by the `language` field of the client or contact actor, when set. If no language is set, the system will use the current locale (French by default), that you can override by setting the `APP_LOCALE` variable in the `.env` file.
 
 The following variables are exported to the blade template:
 - `$dest` for greetings;
