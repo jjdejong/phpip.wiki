@@ -5,14 +5,14 @@ Renewals can be generated through the `task_rules` table, like any other task. T
 ## The Country Table
 
 The `country` table is used for generating patent renewals for each other country recursively based on two renewal task entries in `task_rules` that have `recurring = 1`, no country, and `years = 19` (do not delete!). The `country` table has a set of columns for configuring the renewal generation per country:
-* `renewal_first`: the year of the first renewal to pay;
-* `renewal_base`: the event establishing the anniversary (Filed or Granted);
-* `renewal_start`: the event triggering the renewal payments (Filed or Granted);
+* `renewal_first`: the offset in years for paying the first renewal. When positive, the number is counted from `renewal_base`; when negative, the number is counted from `renewal_start`
+* `renewal_base`: the event establishing the anniversary (Filed or Granted)
+* `renewal_start`: the event triggering the renewal payments (Filed or Granted)
 * `checked_on`: date at which the parameters were last checked against the national law (NULL when the parameters are at default values of (2, 'FIL', 'FIL') which apply to many countries).
 
 The `country` table comes with a set of parameters for around 70 countries inserted by the migration script "2020_02_24_192100_implement_generic_renewals".
 
-There are two countries that stand out: Iran, where annuities are due on the anniversary of entry in the PCT national phase, and Hungary, where annuities are triggered upon publication of the Hungarian translation. Iran is not handled for the moment, and the default parameters apply. For Hungary, since the anniversary date is the filing date, the annuities are simply triggered at the creation of the Hungarian national phase.
+There are two countries that stand out: Iran, where annuities are due on the anniversary of entry in the PCT national phase, and Hong Kong, where annuities have the filing date as the anniversary but start 3 years after the grant - this is the only country for the moment where `renewal_first` is negative (-4). Iran is not handled for the moment, and the default parameters apply (i.e. renewals are generated from the filing date).
 
 The countries where the grant is the start event and the filing is the anniversary have varying deadlines for paying the renewals due in the past. By default, all past renewals are generated with the grant date as the due date and it will be up to the user to manage them.
 
