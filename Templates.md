@@ -18,9 +18,9 @@ Templates are arranged in classes, and each class contains members. The same cla
 
 ## Classes #
 
-Classes of templates are managed from `Tables -> Email template classes`.  
-Once the class is created, you have to add at least one member from `Tables -> Email template members`.  
-You can also add the class in relation to an event name from `Tables -> Event names`. Each event or task of this type will display a letter icon in `Events` and `Tasks` windows on the line of the associated event or task.  
+Classes of templates are managed from `Tools->Email template classes`.  
+Once the class is created, you have to add at least one member from `Tools->Email template members`.  
+You can also add the class in relation to an event name from `Tables->Event names`. Each event or task of this type will display a letter icon in `Events` and `Tasks` windows on the line of the associated event or task.  
 
 ## Format #
 
@@ -51,21 +51,21 @@ The following variables are available:
 - **description**: a summary of the matter;
 
 - **event**: when accessed from events or tasks windows, information from the related event:
-  - `event->event_date`: the date of the event;
-  - `event->detail`: detail like number;
-  - `event->notes`
-  - `event->info->name`: the name of the event;
+  - `$event->event_date`: the date of the event;
+  - `$event->detail`: detail like number;
+  - `$event->notes`
+  - `$event->info->name`: the name of the event;
 
-- **task**: when accessed form tasks window, information from the related task:
-  - `task->due_date`: the due date for the task;
-  - `task->done_date`: the date when the task has been closed;
-  - `task->detail`: detail like object to produce;
-  - `task->notes`
-  - `task->info->name`: the name of the task;
+- **task**: when accessed from the tasks window, information from the related task:
+  - `$task->due_date`: the due date for the task;
+  - `$task->done_date`: the date when the task has been closed;
+  - `$task->detail`: detail like object to produce;
+  - `$task->notes`
+  - `$task->info->name`: the name of the task;
 
 - **matter**: an object to access a large variety of information from the matter;
 
-Here are given some examples for matter:
+Here are some examples for matter:
 
 - Country: `$matter->countryInfo->name`
 - Formatted filing date: `$matter->filing->event_date->isoFormat('LL')`
