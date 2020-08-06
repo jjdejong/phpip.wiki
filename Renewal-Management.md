@@ -52,6 +52,10 @@ Any of theses actions sets the renewals as `done`.
 
 - **Lapse communication sent** tracks that the communication from the Office has been sent to the client. There are no more actions and the renewals go to the `Closed` step.
 
+## Closed ##
+
+All unpaid renewals are archived here. This usually means the case has been abandoned or has lapsed.
+
 ## Invoicing ##
 
 - **Invoice** (when not disabled) generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step. The cost values are taken from the `fees` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter. When `grace period` is checked and the due date is not past, `fee_factor` is applied. When the due date is past the done date, the cost values are taken from the `fees_sup` and `cost_sup` columns of the `fees` table, or from the `fee_sup_reduced` and `cost_sup_reduced` columns when the classifier "SME status" is present in the matter.
@@ -88,6 +92,7 @@ The syntax is that of a PHP array. The array is subdivided in several sections:
   - `paginate` set the number of lines in the pages listing renewals.
   - `mail_recipient`: set to `client` for sending immediately to the client and contacts, or to anything else to send the emails to yourself for inspection before resending.
   - `vat_column`: set to 0 if you don't want to see the prices including VAT in the emails.
+  - `receipt_tabs`: set to 0 if you don't wish to manage the office receipts.
 - `api`: used to specify access to the Dolibarr API, allowing invoicing. If another tool is used for invoicing, the `invoice` method of RenewalController.php is to be changed.
 - `validity`: configure indications about the validity of the call.
   - `instruct_before`: in days, the delay before the earliest due date of the call;
