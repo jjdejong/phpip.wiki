@@ -71,7 +71,8 @@ This step displays the list of invoiced renewals. Use the `Paid` button to track
 The paid renewals are archived here.
 
 # Logs #
-Each action is logged. Logs can be viewed via the URL `/logs`. Lines can be filtered by job, client, date, case number or user.
+
+Each action is logged. Logs can be viewed via the `View logs` button. Lines can be filtered by job, client, date, case number or user.
 
 # Configuration #
 
