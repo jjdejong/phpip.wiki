@@ -20,8 +20,6 @@ The emails can be configured to be sent either directly to the client and/or con
 
 After sending or clearing, the renewals are transferred to step `Reminder`. 
 
-The cost values used in the emails are taken from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when all applicants in the matter are small entity.
-
 ## Reminder ##
 
 The available actions are:
@@ -71,7 +69,15 @@ The paid renewals are archived here.
 # Logs #
 Each action is logged. Logs can be viewed via the URL `/logs`. Lines can be filtered by job, client, date, case number or user.
 
-# Settings #
+# Configuration #
+
+## Costs and fees ##
+
+The financial information is taken by default from the `fees` table, which is accessible through `Tools->Renewal fees`. This table contains individual renewal cost and fee information for each renewal in each country you wish to follow. The "cost" is usually the office fee or the amount charged by the local agent, whereas the "fee" is your service fee.
+
+Absent information in the `fees` table, the information is taken from the `cost` and `fee` columns of the individual renewals, which can be filled automatically through the rules table (`Tables->Rules`), or by a synchronization script with your renewal service provider.
+
+Each cost and fee has several variants, i.e. "Standard" and "Reduced", for each of the standard deadline and the grace period. The "Reduced" variant applies to applicants having small entity status in the actor table, and, if multiple applicants are designated, only if all applicants have the small entity status. If you do not use a specific variant, just leave it empty, whereby the "Standard" variant is used by default.
 
 ## General ##
 
