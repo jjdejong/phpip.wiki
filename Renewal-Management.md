@@ -6,7 +6,9 @@ This part of the application manages calls to renew IP titles. It consists of tw
 
 Access the tool from the menu `Tools->Manage renewals`.
 
-Different steps are accessible. At each step, specific action buttons below the step tabs are proposed. At each step, a contextual list of renewal tasks is displayed. Actions are performed on selected renewals. 
+Different steps are accessible. At each step, specific action buttons below the step tabs are proposed. At each step, a contextual list of renewals is displayed. Actions are performed on selected renewals, except where indicated. 
+
+Actions that cause renewals to move to the next step are represented by buttons in solid color.
 
 The renewals are displayed with badges. A red badge indicates an overdue renewal. A yellow badge indicates an urgent renewal (to be paid within the next week). A green badge indicates the renewal has been cleared (in principle paid to the Office).
 
@@ -23,18 +25,23 @@ After sending or clearing, the renewals are transferred to step `Reminder`.
 ## Reminder ##
 
 The available actions are:
+
 - **Send reminder email** to send reminder calls by email directly from the application. Only the subject of the message is changed, the content is still the same as the first call email.
-- **Send last reminder email** to send a reminder just before the due date. After this action, the renewals are tagged with `grace period`. The cost values are issued from the `fee` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter, but the `fees` or `fee_reduced` value is changed with the `fee_factor` from the configuration file (`/config/renewal.php`).
+
+- **Send last reminder email** to send a reminder just before the due date. 
+-- **After this action, the renewals are tagged with `grace period`**. 
+
 - **Payment order received** to mark that instructions have been received to pay. The renewals are then transferred to the `Payment` step.
+
 - **Abandon** to mark that instructions have been received to abandon the case. The renewals are then transferred to the `Abandoned` step and marked as done.
+
 - **Lapsed** to mark that the Office has declared the case as lapsed, without received instructions. Tasks are then transferred to the `Closed` step.
 
 ## Payment ##
 
-- ****Download XML order to pay**** produces an XML file that can be uploaded to office portals.
-- **Paid** is used when the payment or the order to pay is achieved with external means or with the previous XML file. This action is used also when an order has been generated. The renewals are added in both cases to the `Invoicing` step and the `Receipts` step.
+- **Download XML order to pay** produces an XML file that can be uploaded to office portals (currently the EPO and the INPI).
 
-Any of theses actions sets the renewals as `done`.
+- **Paid** is used for renewals that have been paid to the offices. The renewals are cleared and added to the `Invoicing` step and the `Receipts` step.
 
 ## Receipts  ##
 
@@ -54,12 +61,14 @@ Any of theses actions sets the renewals as `done`.
 
 ## Closed ##
 
-All unpaid renewals are archived here. This usually means the case has been abandoned or has lapsed.
+All unpaid renewals are archived here. This usually means the cases have been abandoned and have lapsed.
 
 ## Invoicing ##
 
-- **Invoice** (when not disabled) generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step. The cost values are taken from the `fees` and `cost` columns of the `fees` table, or from the `fee_reduced` and `cost_reduced` columns when the classifier "SME status" is present in the matter. When `grace period` is checked and the due date is not past, `fee_factor` is applied. When the due date is past the done date, the cost values are taken from the `fees_sup` and `cost_sup` columns of the `fees` table, or from the `fee_sup_reduced` and `cost_sup_reduced` columns when the classifier "SME status" is present in the matter.
+- **Invoice** (when not disabled) generates invoices, the renewals being grouped by client, using the open source accounting tool Dolibarr. The renewals are transferred to the `Invoiced` step.
+
 - **Export all** exports all the renewals in the tab with additional information for merging with standard letters, for instance. The captions of the exported table are defined by the `captions` parameter in `/config/renewal.php`.
+
 - **Invoiced** is used to mark renewals invoiced by other means.
 
 ## Invoiced ##
@@ -82,7 +91,9 @@ The financial information is taken by default from the `fees` table, which is ac
 
 Absent information in the `fees` table, the information is taken from the `cost` and `fee` columns of the individual renewals, which can be filled automatically through the rules table (`Tables->Rules`), or by a synchronization script with your renewal service provider.
 
-Each cost and fee has several variants, i.e. "Standard" and "Reduced", for each of the standard deadline and the grace period. The "Reduced" variant applies to applicants having small entity status in the actor table, and, if multiple applicants are designated, only if all applicants have the small entity status. If you do not use a specific variant, just leave it empty, whereby the "Standard" variant is used by default.
+Each cost and fee has several variants, i.e. "Standard" and "Reduced", for each of the standard deadline and the grace period. The "Reduced" variant applies to applicants having small entity status in the actor table, and, if multiple applicants are designated, only if all applicants have the small entity status. If you do not use a specific variant, just leave it empty, whereby the "Standard" variant is used by default (do not set a value to 0, since this will mean there is no charge).
+
+Note that an "urgency penalty" may be applied upon sending the "last reminder". The "fee" values are then multiplied by the parameter `fee_factor` set in the configuration file (`/config/renewal.php`). This factor is set to 1  by default.
 
 ## General ##
 
