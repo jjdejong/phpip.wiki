@@ -16,11 +16,11 @@ When an email is prepared, the addresses of the actors that are attached to matt
 
 ## First call ##
 
-The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for simply clearing the renewals as being notified by other means). 
+The available actions are **Send call email** (for sending first call emails directly from the application) or **Call sent manually** (for indicating that the renewals have been notified by other means). 
 
 The emails can be configured to be sent either directly to the client and/or contacts, or to the connected phpIP user for review. This is set by the `mail_recipient` parameter in the configuration file (`/config/renewal.php`). See below.
 
-After sending or clearing, the renewals are transferred to step `Reminder`. 
+In both cases, the renewals are transferred to step `Reminder`. 
 
 ## Reminder ##
 
