@@ -29,7 +29,7 @@ The available actions are:
 - **Send reminder email** to send reminder calls by email directly from the application. Only the subject of the message is changed, the content is still the same as the first call email.
 
 - **Send last reminder email** to send a reminder just before the due date. 
--- **After this action, the renewals are tagged with `grace period`**. 
+  - **After this action, the renewals are tagged with `grace period`**. 
 
 - **Payment order received** to mark that instructions have been received to pay. The renewals are then transferred to the `Payment` step.
 
