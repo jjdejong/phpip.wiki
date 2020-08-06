@@ -79,6 +79,10 @@ This step displays the list of invoiced renewals. Use the `Paid` button to track
 
 The paid renewals are archived here.
 
+# Cancelling actions #
+
+If for some reason a renewal arrives in a wrong step of the procedure, note that cancelling the done status of the renewal will reset its status in the procedure. If the renewal has not been cleared, simply clear it and cancel the done status from the renewal panel of the matter.
+
 # Logs #
 
 Each action is logged. Logs can be viewed via the `View logs` button. Lines can be filtered by job, client, date, case number or user.
