@@ -264,8 +264,6 @@ If multiple events corresponding to _trigger\_event_ exist in a patent (which is
 
   * _condition\_event_: event code. The task is created only if an event identified by this field is present in the matter.
 
-  * _use\_parent_: flag. If set, use the “Parent Filed” _event\_date_, if it exists, for calculation.
-
   * _use\_priority_: flag. If set, use the earliest “Priority Claim” _event\_date_, if it exists, for calculation.
 
   * _use\_after_: the rule is used only if the trigger event date is after the date indicated in this field. If null, the rule is always used.
