@@ -64,9 +64,6 @@ The following variables are available:
   - `$task->info->name`: the name of the task;
 
 - **matter**: an object to access a large variety of information from the matter;
-
-Here are some examples for matter:
-
   - Country: `$matter->countryInfo->name`
   - Formatted filing date: `$matter->filing->event_date->isoFormat('LL')`
   - Filing number: `$matter->filing->detail`
@@ -85,5 +82,5 @@ Here are some examples for matter:
   - Inventors: `$matter->actors->where('role_code', 'INV')->pluck('name')->join(', ')`
   - Next renewal date : `$matter->renewalsPending[0]->due_date->isoFormat('LL')`
   - Next renewal number : `$matter->renewalsPending[0]->detail`
-- Next task date : `$matter->tasksPending[0]->due_date->isoFormat('LL')`
-- Next task : `$matter->tasksPending[0]->detail`
+  - Next task date : `$matter->tasksPending[0]->due_date->isoFormat('LL')`
+  - Next task : `$matter->tasksPending[0]->detail`
