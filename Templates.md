@@ -67,9 +67,23 @@ The following variables are available:
 
 Here are some examples for matter:
 
-- Country: `$matter->countryInfo->name`
-- Formatted filing date: `$matter->filing->event_date->isoFormat('LL')`
-- Filing number: `$matter->filing->detail`
-- Title: `$matter->titles->first()->value`
-- Applicants:`$matter->actors->where('role_code', 'APP')->pluck('name')->join(', ')`
-- Inventors: `$matter->actors->where('role_code', 'INV')->pluck('name')->join(', ')`
+  - Country: `$matter->countryInfo->name`
+  - Formatted filing date: `$matter->filing->event_date->isoFormat('LL')`
+  - Filing number: `$matter->filing->detail`
+  - Formatted publication date: `$matter->publication->event_date->isoFormat('LL')`
+  - Publication number: `$matter->publication->detail`
+  - Formatted grant date: `$matter->grant->event_date->isoFormat('LL')`
+  - Grant number: `$matter->grant->detail`
+  - Parent filing date: `$matter->parentFiling->event_date->isoFormat('LL')`
+  - Parent filing number: `$matter->parentFiling->detail`
+  - Formatted publication date: `$matter->publication->event_date->isoFormat('LL')`
+  - Publication number: `$matter->publication->detail`
+  - Formatted publication date: `$matter->publication->event_date->isoFormat('LL')`
+  - Publication number: `$matter->publication->detail`
+  - Title: `$matter->titles->first()->value`
+  - Applicants:`$matter->applicants->pluck('name')->join(', ')`
+  - Inventors: `$matter->actors->where('role_code', 'INV')->pluck('name')->join(', ')`
+  - Next renewal date : `$matter->renewalsPending[0]->due_date->isoFormat('LL')`
+  - Next renewal number : `$matter->renewalsPending[0]->detail`
+- Next task date : `$matter->tasksPending[0]->due_date->isoFormat('LL')`
+- Next task : `$matter->tasksPending[0]->detail`
