@@ -1,8 +1,10 @@
 # Overview #
 
-A nice feature of phpIP is to be able to merge information from a matter in email templates and thus generate the email in your messaging application, ready to be sent.
+phpIP is able to merge information from a matter with email templates and thus generate the email in your messaging application, ready to be sent.
 
-# Usage #
+The matter information can also be merged with Open Document templates (tested with .docx) that are dragged and dropped on a widget at the bottom right corner of the matter detail screen ("File merge Drop Zone"). The merge fields in the document templates are plain text tags in the format ${name}, placed wherever you need them in the document. 
+
+# Email Template Usage #
 
 ## Creation #
 
@@ -84,3 +86,49 @@ The following variables are available:
   - Next renewal number : `$matter->renewalsPending[0]->detail`
   - Next task date : `$matter->tasksPending[0]->due_date->isoFormat('LL')`
   - Next task : `$matter->tasksPending[0]->detail`
+
+# Document Template Usage #
+
+As mentioned in introduction, Open Document templates (tested with .docx) can be dragged and dropped on the "File merge Drop Zone" widget visible in the matter detail page. As soon as the file is dropped, phpIP produces the merged document for downloading by the navigator.
+
+The merge fields in the document templates are plain text tags in the format ${name}, placed wherever you need them in the template document.
+
+The data for the fields cannot be generated programmatically like for the email template fields. The currently available fields are the following (the parenthesis are further explanations, not part of the field names).
+
+File_Ref (includes country, origin and type codes, where applicable, as a suffix)
+Country
+File_Category
+Filing_Date
+Filing_Number
+Pub_Date
+Pub_Number
+Priority (list of priority numbers and dates)
+Grant_Date
+Grant_Number
+Registration_Date
+Registration_Number
+Pub_Reg_Date
+Pub_Reg_Number
+Allowance_Date
+Expiration_Date
+Client
+Client_Address
+Client_Country
+Contact
+Billing_Adress (defaulting to Client_Address if not used)
+Client_Ref
+Email
+VAT
+Official_Title (defaulting to Title if not used)
+English_Title (defaulting to Official_Title if not used)
+Title
+Trademark
+Classes (trademark classes)
+Inventors (list of inventor names)
+Inventor_Addresses (list of inventors with their addresses)
+Owner (list of owners defaulting to the list of applicants)
+Agent (with address)
+Agent_Ref
+Responsible
+Writer
+Annuity_Agent
