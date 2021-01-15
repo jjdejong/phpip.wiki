@@ -95,40 +95,40 @@ The merge fields in the document templates are plain text tags in the format ${n
 
 The data for the fields cannot be generated programmatically like for the email template fields. The currently available fields are the following (the parenthesis are further explanations, not part of the field names).
 
-File_Ref (includes country, origin and type codes, where applicable, as a suffix)
-Country
-File_Category
-Filing_Date
-Filing_Number
-Pub_Date
-Pub_Number
-Priority (list of priority numbers and dates)
-Grant_Date
-Grant_Number
-Registration_Date
-Registration_Number
-Pub_Reg_Date
-Pub_Reg_Number
-Allowance_Date
-Expiration_Date
-Client
-Client_Address
-Client_Country
-Contact
-Billing_Adress (defaulting to Client_Address if not used)
-Client_Ref
-Email
-VAT
-Official_Title (defaulting to Title if not used)
-English_Title (defaulting to Official_Title if not used)
-Title
-Trademark
-Classes (trademark classes)
-Inventors (list of inventor names)
-Inventor_Addresses (list of inventors with their addresses)
-Owner (list of owners defaulting to the list of applicants)
-Agent (with address)
-Agent_Ref
-Responsible
-Writer
-Annuity_Agent
+* File_Ref (includes country, origin and type codes, where applicable, as a suffix)
+* Country
+* File_Category
+* Filing_Date
+* Filing_Number
+* Pub_Date
+* Pub_Number
+* Priority (list of priority numbers and dates)
+* Grant_Date
+* Grant_Number
+* Registration_Date
+* Registration_Number
+* Pub_Reg_Date
+* Pub_Reg_Number
+* Allowance_Date
+* Expiration_Date
+* Client
+* Client_Address
+* Client_Country
+* Contact
+* Billing_Adress (defaulting to Client_Address if not used)
+* Client_Ref
+* Email
+* VAT
+* Official_Title (defaulting to Title if not used)
+* English_Title (defaulting to Official_Title if not used)
+* Title
+* Trademark
+* Classes (trademark classes)
+* Inventors (list of inventor names)
+* Inventor_Addresses (list of inventors with their addresses)
+* Owner (list of owners defaulting to the list of applicants)
+* Agent (with address)
+* Agent_Ref
+* Responsible
+* Writer
+* Annuity_Agent
