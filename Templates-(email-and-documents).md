@@ -115,7 +115,7 @@ The data for the fields cannot be generated programmatically like for the email 
 * Client_Address
 * Client_Country
 * Contact
-* Billing_Adress (defaulting to Client_Address if not used)
+* Billing_Address (defaulting to Client_Address if not used. Takes the Payor address if a payor is defined)
 * Client_Ref
 * Email
 * VAT
