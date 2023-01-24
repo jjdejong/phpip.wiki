@@ -11,7 +11,7 @@ This dashboard shows the portfolio status and open tasks for **all users**, by d
   * **Categories:**
 The top left card shows the different matter categories in the portfolio, and the count in each. Click on a category to display the corresponding list of matters.
 
-From this card you can also create matters. Either click the "+" sign that appears next to a category when hovering the mouse over a category, or in the menu go to `Matters->New`.
+From this card you can also create matters. Either click the "+" sign that appears next to a category when hovering the mouse over a category, or in the menu go to `Matters->Create`.
 
   * **Open Tasks/Renewals:**
 The most urgent open tasks are listed in the two cards on the right (renewals at the bottom, and tasks other than renewals at the top).
