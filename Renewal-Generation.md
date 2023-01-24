@@ -32,4 +32,4 @@ Past renewals are generated up to 19 months back, covering the case of direct PC
 
 ## Divisional Applications
 
-For renewals due in a divisional application, all past renewals are generated with a deadline 4 months from the divisional filing date (this is actually the rule used in EP and to be checked for other countries). Note that one should not "cheat" on the filing date of a divisional application as done in other systems in order to correctly calculate the deadlines - in phpIP, a "Parent Filed" event is automatically generated which is used as a basis for the calculation.
+For renewals due in a divisional application, all past renewals are generated with a deadline 4 months from the divisional filing date (this is actually the rule used in EP and to be checked for other countries). Note that the filing date of a divisional application is entered as the filing date of the parent for correct calculations - phpIP will create an "Entered" event to track the actual filing date of the divisional.
