@@ -35,3 +35,9 @@ Once your account is created and connected, go to "My Apps" on the top right. Cr
 OPS_APP_KEY=<Consumer Key>
 OPS_SECRET=<Consumer Secret Key>
 ```
+
+## 2019-12-08 Renewal process management tool
+
+This tool manages renewal watching, first calls, reminders, payments and invoicing of renewals. Emails are created for each step for a client's portfolio. The emails may be sent automatically or to oneself as a template for resending.
+
+Check the dedicated [Wiki article](https://github.com/jjdejong/phpip/wiki/Renewal-Management).
