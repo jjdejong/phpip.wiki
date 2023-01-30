@@ -36,6 +36,12 @@ OPS_APP_KEY=<Consumer Key>
 OPS_SECRET=<Consumer Secret Key>
 ```
 
+## 2021-01-08 Document drag-and-drop merge functionality
+
+Use your favorite DOCX templates to merge them with the data of a matter displayed in phpIP by simple drag-and-drop.
+
+Check the dedicated [Wiki section](https://github.com/jjdejong/phpip/wiki/Templates-(email-and-documents)#document-template-usage)
+
 ## 2019-12-08 Renewal process management tool
 
 This tool manages renewal watching, first calls, reminders, payments and invoicing of renewals. Emails are created for each step for a client's portfolio. The emails may be sent automatically or to oneself as a template for resending.
