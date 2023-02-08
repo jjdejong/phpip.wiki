@@ -1,6 +1,6 @@
 # New features
 
-## 2023-01-25 Automatic family import from Open Patent Services (OPS)
+## 2023-02-08 Automatic family import from Open Patent Services (OPS)
  
 OPS provide a REST API for accessing world-wide patent information. We have integrated this service to automatically import a whole patent family into phpIP by just providing one of the publication numbers in the family.
 
@@ -8,7 +8,7 @@ The tool is available through the menu `Matters->Create family from OPS`
  
 Use with caution, as we have not tested all the possible complex cases. Check in particular the multiple filings in the same country (divisions, continuations, internal priorities).
  
-Sometimes you need to be patient after pressing "Create" (we probably need to implement a spinner indicating the work going on in the background).
+Sometimes you need to be patient after pressing "Create".
  
 The format of the publication number must be respected. You can choose any number in the family, so you might as well choose the EP number if available.
 
@@ -20,10 +20,11 @@ What is actually imported for each family member:
 * Priority information (earliest priority)
 * The English title
 * Links between patents (PCT national phases, divisionals, continuations...)
+* Applicants and inventors (if they're not present in the actors table, they will be created)
  
 European validations are not imported. They are not (consistently) available in OPS (or I have not found how to access them...).
  
-Applicants are not imported (unless there is only one that matches the client) nor inventors. It's too complicated, because this requires the management of their presence or insertion in the actors table, with variable spellings. They are however indicated in the "notes" of the first patent. It is probably not impossible, but requires some further development.
+Importing applicants and inventors is complicated and may be subject to errors, because this requires the management of their presence or insertion in the actors table, with variable spelling. They are indicated in the "notes" of the first patent for checking.
  
 **To use the functionality, you must first create an account and a pair of application keys on the OPS site:**
  
