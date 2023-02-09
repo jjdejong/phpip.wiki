@@ -1,16 +1,16 @@
 # New features
 
-## 2023-02-08 Automatic family import from Open Patent Services (OPS)
+## 2023-02-09 Automatic family import from Open Patent Services (OPS)
  
 OPS provide a REST API for accessing world-wide patent information. We have integrated this service to automatically import a whole patent family into phpIP by just providing one of the publication numbers in the family.
 
 The tool is available through the menu `Matters->Create family from OPS`
  
-Use with caution, as we have not tested all the possible complex cases. Check in particular the multiple filings in the same country (divisions, continuations, internal priorities).
+Use with caution, as we have not tested all the possible complex cases. Check in particular the links between multiple filings in the same country (divisions, continuations, internal priorities).
  
-Sometimes you need to be patient after pressing "Create".
+Sometimes you need to be patient after pressing "Create", and sometimes a time-out is reached, whereby you need to try again.
  
-The format of the publication number must be respected. You can choose any number in the family, so you might as well choose the EP number if available.
+The format of the publication number must be respected. You can choose any number in the family, so you might as well choose one that is consistent (for instance the EP number if available).
 
 What is actually imported for each family member:
 * Country
@@ -24,9 +24,11 @@ What is actually imported for each family member:
  
 European validations are not imported. They are not (consistently) available in OPS (or I have not found how to access them...).
  
-Importing applicants and inventors is complicated and may be subject to errors, because this requires the management of their presence or insertion in the actors table, with variable spelling. They are indicated in the "notes" of the first patent for checking.
+Importing _applicants and inventors_ is complicated and may be subject to duplicates, because this requires the management of their presence or their insertion in the actors table, with spellings that may vary. For best results, use the "typical" naming convention of the EPO, i.e., "NAME, FIRST NAME", and use only the "Name" field of the actor table (the "First Name" field is ignored, so leave it blank or use it at your convenience for differentiating similar names). The identified actors are indicated in the "notes" of the first patent for checking. To use more consistent data, these are imported from the EP case in the family - if there is no EP case available, they will be absent.
+
+The tool can be used to complete an existing family, sparing you the effort of entering missing applications manually. For this operation, do not select the proposed case reference in the creation form, but force it to the value of the existing family.
  
-**To use the functionality, you must first create an account and a pair of application keys on the OPS site:**
+**To use the tool, you must first create an account and a pair of application keys on the OPS site:**
  
 https://developers.epo.org
  
