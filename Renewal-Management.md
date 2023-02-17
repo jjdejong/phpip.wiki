@@ -95,9 +95,13 @@ The financial information is taken by default from the `fees` table, which is ac
 
 Absent information in the `fees` table, the information is taken from the `cost` and `fee` columns of the individual renewals, which can be filled automatically through the rules table (`Tables->Rules`), or by a synchronization script with your renewal service provider.
 
-Each cost and fee has several variants, i.e. "Standard" and "Reduced", for each of the standard deadline and the grace period. The "Reduced" variant applies to applicants having small entity status in the actor table, and, if multiple applicants are designated, only if all applicants have the small entity status. If you do not use a specific variant, just leave it empty, whereby the "Standard" variant is used by default (do not set a value to 0, since this will mean there is no charge).
+Each cost and fee has several variants, i.e. "Standard" and "Reduced", for each of the standard deadline and the grace period. The "Reduced" variant applies to applicants having small entity status in the actor table, and, if multiple applicants are designated, only if all applicants have the small entity status. If you do not use a specific variant, **just leave it empty**, whereby the "Standard" variant is used by default (do not set a value to 0, since this will mean there is no charge).
 
-Note that an "urgency penalty" may be applied upon sending the "last reminder". The "fee" values are then multiplied by the parameter `fee_factor` set in the configuration file (`/config/renewal.php`). This factor is set to 1  by default.
+Note that an "urgency penalty" may be applied upon sending the "last reminder". The "fee" values are then multiplied by the parameter `fee_factor` set in the configuration file (`/config/renewal.php`). This factor is set to 1.2  by default.
+
+### Fee discounts
+
+A fee discount may be set for privileged clients. The discount is entered as a rate between 0 and 1 (e.g. 0.5 for a 50% reduction) or a flat discounted fee (e.g. 80) in the `Discount for renewals` field of the client's information card ("Others" tab).
 
 ## General ##
 
