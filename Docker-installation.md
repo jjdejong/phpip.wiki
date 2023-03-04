@@ -1,6 +1,4 @@
->[!WARNING]
->
->This is experimental. Feedback is welcome
+>⚠ This is experimental. Feedback is welcome
 # Installation using docker
 Docker allow to run the services in a virtual environment and as such, allow to run a specific version of apache-php and of mysql. This allows, we hope, an easier way for the installation. The image is based on Debian.
 # Instructions for the installation
