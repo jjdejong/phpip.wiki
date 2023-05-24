@@ -256,7 +256,7 @@ If multiple events corresponding to _trigger\_event_ exist in a patent (which is
 
   * _days_, _months_, _years_: specifies the time interval added to the trigger event date to calculate the task _due\_date_.
 
-  * _recurring_: (not implemented) flag. When set, indicates that the task repeats periodically. The recurrence period is indicated in the days/months/years columns. Only one task is calculated at a time: when the current task is closed, the next one is calculated.
+  * _recurring_: flag. For renewal fees essentially - indicates that the task should use the renewal fee rules set in the country table. (The flag was originally designed for the following functionality, which is not implemented: "indicates that the task repeats periodically. The recurrence period is indicated in the days/months/years columns. Only one task is calculated at a time: when the current task is closed, the next one is calculated").
 
   * _end\_of\_month_: flag indicating that the _due\_date_ is set at the end of the month in which the calculation falls.
 
