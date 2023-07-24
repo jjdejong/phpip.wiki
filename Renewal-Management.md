@@ -130,9 +130,9 @@ Note that the payment portals of different offices will ignore some of these fie
 
 Laravel's mail back-end is used for sending emails, which is configured using the `/config/mail.php` file and settings in the `.env` file. Refer to Laravel's documentation for further details about setting up the mail back-end.
 
-The emails are generated from a blade template `renewalCall.blade.php` stored in `/resources/views/email`.
+The emails are generated from a blade template `renewalCall.blade.php` in `/resources/views/email`.
 
-The message bodies and subjects themselves are stored under class `sys_renewals` in the `template_members` table, accessible through the menu `Tools->Email template members`. Three different emails are required, having categories `firstcall`, `lastcall`, and `warncall`. Examples are provided in French. The email language is selected by the `language` field of the client or contact actor, when set. If no language is set, the system will use the current locale (French by default), that you can override by setting the `APP_LOCALE` variable in the `.env` file.
+The message bodies and subjects themselves are stored under class `sys_renewals` in the `template_members` table, accessible through the menu `Tools->Email templates`. Three different emails are required, having categories `firstcall`, `lastcall`, and `warncall`. Examples are provided in French. The email language is selected by the `language` field of the client or contact actor, when set. If no language is set, the system will use the current locale (French by default), that you can override by setting the `APP_LOCALE` variable in the `.env` file.
 
 The following variables are exported to the blade template:
 - `$dest` for greetings;
