@@ -1,4 +1,4 @@
-Extensive use it made of autocompletion, in-place edition and generic ajax-filled modals, and we're trying to standardize things using some generic JS functions in the top-level html structure (currently in the `app.blade.php` layout).
+Extensive use is made of autocompletion, in-place edition and generic ajax-filled modals. An effort is made to use native Javascript without librairies such as jQuery.
 
 ### Autocompletion
 
