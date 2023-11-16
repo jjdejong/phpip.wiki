@@ -3,7 +3,9 @@
 ## 2023-11-16 A significant upgrade of the back-end and front-end infrastructures
 
 Upgraded to Laravel 10 for the back-end.
+
 Upgraded to Bootstrap 5 for the front-end.
+
 Removed all dependencies to jQuery by rewriting many functions that depended on it, especially the autocompletion functionality.
 
 ## 2023-02-09 Automatic family import from Open Patent Services (OPS)
