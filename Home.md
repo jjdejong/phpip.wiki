@@ -1,5 +1,13 @@
 # New features
 
+## 2024-01-05 A significant upgrade of the autocompletion functionality
+
+Navigation and selection in the suggestion lists can now be performed with the keyboard.
+
+More foolproof.
+
+Many bugfixes.
+
 ## 2023-11-16 A significant upgrade of the back-end and front-end infrastructures
 
 Upgraded to Laravel 10 for the back-end.
