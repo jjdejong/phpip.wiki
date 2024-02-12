@@ -24,7 +24,7 @@ Importing _applicants and inventors_ is complicated and may be subject to duplic
 
 The tool can be used to complete an existing family, sparing you the effort of entering missing applications manually. For this operation, do not select the proposed case reference in the creation form, but force it to the value of the existing family.
  
-**To use the tool, you must first create an account and a pair of application keys on the OPS site:**
+## To use the tool, you must first create an account and a pair of application keys on the OPS site:
  
 https://developers.epo.org
  
