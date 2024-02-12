@@ -1,6 +1,6 @@
 OPS provide a REST API for accessing world-wide patent information. We have integrated this service to automatically import a whole patent family into phpIP by just providing one of the publication numbers in the family.
 
-The tool is available through the menu `Matters->Create family from OPS`
+## The tool is available through the menu `Matters->Create family from OPS`
  
 Use with caution, as we have not tested all the possible complex cases. Check in particular the links between multiple filings in the same country (divisions, continuations, internal priorities).
  
