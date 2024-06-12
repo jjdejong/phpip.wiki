@@ -153,6 +153,10 @@ A task is always linked to its trigger event. A manually created task will thus 
 
   * _cost_, _fee_ and _currency_: used to track invoicing information for the task
 
+  * _step_: (internal) status of the renewal management with the client (0: unprocessed, -1: processed, 2: reminder phase, 4: pay, 12: abandon)
+
+  *_invoice_step_: (internal) status of the client invoicing (0: unprocessed, 1: invoice client, 2: invoiced, 3: paid
+
 
 ## event\_name ##
 Contains the full names of events and tasks, and other information.
