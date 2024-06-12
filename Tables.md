@@ -155,9 +155,9 @@ A task is always linked to its trigger event. A manually created task will thus 
 
   * _step_: (internal) status of the renewal management with the client (0: unprocessed, -1: processed, 2: reminder phase, 4: pay, 6: await receipt, 8: send receipt to client, 10: closed, 12: abandon, 14: lapsed)
 
-  *_invoice_step_: (internal) status of the client renewal invoicing (0: unprocessed, 1: invoice client, 2: invoiced, 3: paid)
+  * _invoice_step_: (internal) status of the client renewal invoicing (0: unprocessed, 1: invoice client, 2: invoiced, 3: paid)
 
-  *_grace_period_: (internal) indicates that renewal is in grace period
+  * _grace_period_: (internal) indicates that renewal is in grace period
 
 
 ## event\_name ##
