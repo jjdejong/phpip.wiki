@@ -61,7 +61,7 @@ The available actions are:
 
 ## Closed ##
 
-All unpaid renewals are archived here. This usually means the cases have been abandoned and have lapsed.
+This is the arrival point of the process, which requires no more action. Furthermore, all unpaid renewals are archived here, this usually means the cases have been abandoned and have lapsed.
 
 ## Invoicing ##
 
