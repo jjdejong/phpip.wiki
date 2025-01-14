@@ -65,7 +65,7 @@ The following variables are available:
   - `$task->notes`
   - `$task->info->name`: the name of the task;
 
-- **matter**: an object to access a large variety of information from the matter;
+- **matter**: an object providing a large variety of information from the matter;
   - Country: `$matter->countryInfo->name`
   - Formatted filing date: `$matter->filing->event_date->isoFormat('LL')`
   - Filing number: `$matter->filing->detail`
@@ -80,8 +80,10 @@ The following variables are available:
   - Formatted publication date: `$matter->publication->event_date->isoFormat('LL')`
   - Publication number: `$matter->publication->detail`
   - Title: `$matter->titles->first()->value`
-  - Applicants:`$matter->applicants->pluck('name')->join(', ')`
-  - Inventors: `$matter->actors->where('role_code', 'INV')->pluck('name')->join(', ')`
+  - Client name `$matter->client->name`
+  - Client reference `$matter->client->actor_ref`
+  - Applicants (list):`$matter->applicants->pluck('name')->join(', ')`
+  - Inventors (list): `$matter->actors->where('role_code', 'INV')->pluck('name')->join(', ')`
   - Next renewal date : `$matter->renewalsPending[0]->due_date->isoFormat('LL')`
   - Next renewal number : `$matter->renewalsPending[0]->detail`
   - Next task date : `$matter->tasksPending[0]->due_date->isoFormat('LL')`
