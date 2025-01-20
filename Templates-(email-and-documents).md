@@ -134,3 +134,5 @@ The data for the fields cannot be generated programmatically like for the email 
 * Responsible
 * Writer
 * Annuity_Agent
+
+The due date of any task defined in the rules table can be included. The format is {Task Name}_{Detail}_Due_Date, where "Task Name" and "Detail" are the values as provided in the rules table. Eg. ${Request_Examination_Due_Date}.
