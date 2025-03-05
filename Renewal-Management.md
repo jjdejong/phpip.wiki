@@ -105,7 +105,7 @@ A fee discount may be set for privileged clients. The discount is entered as a r
 
 ## General ##
 
-General settings are included in the file `/config/renewal.php`. En example configuration file is provided (`renewal.php.example`) that you can copy to `renewal.php` and tailor to your needs according to the following.
+General settings are included in the file `/config/renewal.php`. En example configuration file is provided (`renewal.example.php`) that you can copy to `renewal.php` and tailor to your needs according to the following.
 
 The syntax is that of a PHP array. The array is subdivided in several sections:
 - `general`:
@@ -141,3 +141,31 @@ The following variables are exported to the blade template:
 - `$validity_date`
 - `$total_ht`: total without VAT;
 - `$total`: total with VAT.
+
+# Synchronization with external providers #
+
+Scripts are provided for importing renewal events and costs from Renewr and Anaqua Services.
+
+## Renewr ##
+
+Use artisan command `php artisan tasks:renewr-sync`. Request the API information from Renewr and include it in your `.env` file (see `.env.example`):
+```
+RENEWR_API_URL=https://demo-api.renewr.io/api/external/patent/with-renewal-event-and-fees
+RENEWR_API_KEY=your-renewr-api-key
+```
+
+Moreover, if you run Laravel's scheduler, the synchronization script will be run every Monday at 03:00.
+Laravel's scheduler should be configured as a cronjob, like this, in your crontab:
+```
+*/30 * * * * /var/www/phpip/artisan schedule:run -q
+```
+(The scheduler will also send a weekly email with the most urgent deadlines in the database. You need to set up a mailer for this in the `.env` file.)
+
+## Anaqua Services ##
+
+There is a PHP script that we no longer maintain:
+```
+/resources/scripts/aqs.php
+```
+It uses credentials set in an aqs.ini file (example provided).
+
