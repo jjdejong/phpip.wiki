@@ -55,7 +55,9 @@ The field names are self-explanatory, except maybe:
 
   * _display\_name_: when not null, this field is displayed in the UI instead of _first\_name_ and _name_.
 
-  * _login_: the database user name for this actor.
+  * _login_: the database user name for this actor, where applicable. Entering a value here makes the actor a DB user visible in the `Users` table.
+
+  * _default_role_: the database role, where applicable. DBA (admnistrator), DBRO (read-only), DBRW (read/write), and CLI (client read-only access to only their matters).
 
   * _parent\_id_: identifies a “parent” company, to help track related companies.
 
@@ -304,3 +306,5 @@ There are a few views provided with the phpIP schema. Some were created for our 
 ## matter\_actors
 
 ## matter\_classifiers
+
+## users (actors that have a login)
