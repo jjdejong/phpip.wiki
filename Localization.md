@@ -1,1 +1,1 @@
-See [LOCALIZATION.md](https://github.com/jjdejong/phpip/blob/main/LOCALIZATION.md) file in the repository root.
+See [LOCALIZATION.md](https://github.com/jjdejong/phpip/blob/master/LOCALIZATION.md) file in the repository root.
