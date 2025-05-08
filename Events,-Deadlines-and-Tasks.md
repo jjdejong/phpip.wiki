@@ -6,7 +6,7 @@ A task is composed of:
 
 * **A generic name**, such as "File", "Respond", "Pay"... These names are standardized and taken from the [`event_name`](Tables#event_name) table (that can be edited by an administrator).
 
-* **Details** (optional), that complement the generic name. This is a free-text field, where the user can designate what the generic task applies to, e.g. "Respond - Exam Report", "Pay - Grant Fee".
+* **Details** (optional) that complement the generic name. This is a free-text translated field, where you can designate what the generic task applies to, e.g. "Respond - Exam Report", "Pay - Grant Fee". The text entered for this field will be in the language of the current locale (set in your profile). If you want the text translated in another language, you need to change the language in your profile, and enter the text for that language.
 
 * **Due date**, ditto.
 
@@ -14,11 +14,11 @@ A task is composed of:
 
 * **Done flag**, shown as a checkbox in the UI. When the box is checked in the UI, the done date is set to the current date or the due date, whichever is earlier. The flag is automatically set when a done date is entered manually.
 
-* **An optional "By" (or `assigned_to`) field**. Filled with a user who wishes to follow the task specifically in his dashboard (when clicking the filter button bearing his user name).
+* **An optional "By" (or `assigned_to`) field**. Filled with a user who wishes to follow the task specifically in their dashboard (when clicking the filter button bearing the user name).
 
 A task is necessarily triggered by an event, thus, each task is attached to its triggering event. Several tasks can be attached to a single event. If an event is deleted, the attached tasks are also deleted.
 
-Tasks may be generated automatically from events by rules defined in the [`task_rules` table](Tables#task_rules), which is accessible to an administrator from the menu Tables->Rules. The `task_rules` table comes populated with many useful rules that can be adapted or complemented.
+Tasks may be generated automatically from events by rules defined in the [`task_rules` table](Tables#task_rules), which is accessible to an administrator from the menu Tools->Rules. The `task_rules` table comes populated with many useful rules that can be adapted or complemented.
 
 For further details check the [task table description](Tables#task) and check how tasks are handled in the UI in the [corresponding section](Overview#tasks) of the Overview.
 
