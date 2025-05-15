@@ -21,8 +21,13 @@ Templates are arranged in classes, and each class contains members. The same cla
 ## Classes #
 
 Classes of templates are managed from `Tools->Email template classes`.  
-Once the class is created, you have to add at least one member from `Tools->Email template members`.  
-You can also add the class in relation to an event name from `Tables->Event names`. Each event or task of this type will display a letter icon in `Events` and `Tasks` windows on the line of the associated event or task.  
+Once the class is created, you have to add at least one member from `Tools->Email template members`.
+
+If your intention is to have the template linked to an event, you have to add the class in relation to an event name from `Tables->Event names`. Each event of this type will display a letter icon in `Events` and `Tasks` windows on the line of the associated event.
+
+If your intention is to have the template linked to a task, you have to add the class in relation to event name from `Tables->Event names` to an entry where `Is task` is checked. Each task of this type will display a `@` icon in `Tasks` windows on the line of the associated task.
+
+For that, click on `+` button in regard to `Templates linked`.
 
 ## Format #
 
