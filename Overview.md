@@ -84,7 +84,7 @@ This frame gathers all the actors involved in the matter, grouped by roles. You 
 
 ![matter-actor](screenshots/Matter-actor.png)
 
-Clicking on the pen in a role header opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by children matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-dropping the icon at left.
+Clicking on the pen in a role header opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by descendant matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-dropping the icon at left.
 
 ![matter-role](screenshots/Matter-role.png)
 
@@ -146,15 +146,15 @@ This card shows all the matters related to the same family. They are designated 
 
 ### Clone Matter
 
-This action copies the current matter into a new one with a new caseref, and inserts a priority claim to the current matter. Can be used for creating a new family of matters claiming priority to an existing matter.
+This action copies the current matter into a new one with a new `caseref`, and inserts a priority claim to the current matter. Can be used for creating a new family of matters claiming priority to an existing matter.
 
-### New child
+### New descendant
 
-This action creates a matter with the same caseref as the current matter and sets the current matter as the container. You can select whether the current matter is to be used for the priority claim (foreign filing under priority), or as a parent (divisional, continuation). For PCT national phases and EP validations (or other regional phase validations), it is preferable to use `Enter national phase`, below, but you could also use `New child` for individual cases.
+This action creates a matter with the same `caseref` as the current matter and sets the current matter as the container. You can select whether the current matter is to be used for the priority claim (foreign filing under priority), or as a parent (divisional, continuation). For PCT national phases and EP validations (or other regional phase validations), it is preferable to use `Enter national phase`, below, but you could also use `New descendant` for individual cases.
 
 ### Enter National Phase
 
-This action is similar to "New child" with the "parent" option, but operates on a group of selected countries for PCT national phases and EP validations. The default group of countries for WO and EP (and other regional agreements) can be set in the `country` table.
+This action is similar to "New descendant" with the "parent" option, but operates on a group of selected countries for PCT national phases and EP validations. The default group of countries for WO and EP (and other regional agreements) can be set in the `country` table.
 
 ### Copy summary
 
