@@ -56,7 +56,7 @@ Here, the "Refers to" field will designate the parent matter, so that the event 
 
 * **Entered**
 
-Tracks the actual filing date of child matters, especially divisionals and continuations. Is created with the current date that needs to be changed to the correct date.
+Tracks the actual filing date of descendant matters, especially divisionals and continuations. Is created with the current date that needs to be changed to the correct date.
 
 * **Expiry**
 
