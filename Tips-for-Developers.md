@@ -1,5 +1,3 @@
-# Tips for Developers
-
 *This is a quick-start guide for phpIP frontend development. For comprehensive documentation, see [FRONTEND-ARCHITECTURE.md](FRONTEND-ARCHITECTURE.md).*
 
 ## Design Philosophy
