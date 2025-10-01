@@ -1,55 +1,384 @@
-Extensive use is made of autocompletion, in-place edition and generic ajax-filled modals. An effort is made to use native Javascript without librairies such as jQuery.
+# Tips for Developers
 
-### Autocompletion
+*This is a quick-start guide for phpIP frontend development. For comprehensive documentation, see [FRONTEND-ARCHITECTURE.md](FRONTEND-ARCHITECTURE.md).*
 
-Autocompletion fields are data-driven and based on jQuary-UI autocomplete. To use the provided autocompletion functionality, define the following attributes in your input field:
-* `data-ac="autocompletion source URL"`, e.g. `data-ac="/actor/autocomplete"`,
-* `name="database column name to update"`, e.g. `name="actor_id"`.
+## Design Philosophy
 
-By default, the autocompletion source is configured to return:
+phpIP follows a **minimal dependency, native JavaScript** approach:
+- No jQuery or heavy frameworks
+- Lightweight vanilla JavaScript
+- Data-driven configuration via HTML5 attributes
+- Bootstrap 5 for UI components only
 
-`{ key: <an index>, value: <a value> }`. 
+## Three Core Patterns
 
-`Value` is usually the "human readable" data displayed for selection, but often this data is not the data sent to the database. **Systematically `key` is sent to the database**.
+### 1. Inline Editing with `.noformat`
 
-So, in principle, as soon as you select a human readable item from your suggestions list, it will be replaced by `key` in the input field. 
+Fields that auto-save changes to the server on blur/change:
 
-This is in fact not a problem for (correctly designed) in-place edited data, because the data is refreshed as soon as the item is selected, whereby the `key` is just flashed during the refresh time.
+```html
+<tr data-resource="/event/123">
+  <td>
+    <input type="text" class="form-control noformat"
+           name="event_date" value="2024-01-15">
+  </td>
+  <td>
+    <input type="checkbox" class="noformat"
+           name="done" checked>
+  </td>
+</tr>
+```
 
-**For static forms**, such as creation forms, if you want to see the human readable `value`, and send `key` to the database you need to:
-* provide a hidden input field with the required `name` attribute,
-* insert the following attribute in the visible input field: `data-actarget="database column name"`. Don't set the `name` attribute in the visible input field, nor an `id` with that name to avoid confusing the autocompletion functionality.
+**Behavior:**
+- Input → Border turns blue
+- Change → Auto-saves to server via PUT
+- Success → Border turns green
+- Error → Border turns red
 
-For example, to insert/change an actor from a visible input field:
-* `<input type="hidden" name="actor_id">`
-* `<input type="text" data-ac="/actor/autocomplete" data-actarget="actor_id">`
+**Also works with contenteditable:**
+```html
+<dd data-resource="/classifier/789"
+    data-name="value"
+    contenteditable>
+  Patent Title
+</dd>
+```
 
-Moreover, `data-actarget` is used to identify the visible input field for displaying validation error messages linked to the `name` of the hidden field.
+### 2. Autocomplete with `data-ac`
 
-### In-place Edition
+Provides type-ahead suggestions from the server:
 
-Most of the data displayed in modals is in-place editable. The editable data is displayed in input fields that have no graphic attributes, so their content fits seamlessly with the other content. These input fields have the class `.noformat`. Such input fields are listened to for changes: as soon as you start typing in one, its background warns you, and the new content is sent to the server and refreshed as soon as you leave the input field (by clicking anywhere outside the field or closing the edition window).
+```html
+<!-- Hidden field stores the ID -->
+<input type="hidden" name="actor_id">
 
-To identify what resource to modify in the database, use the attribute `data-resource="path of the resource"` in the input element itself or any parent element. Use the parent element when it has multiple children input fields sharing the same resource. For instance, in a `<tr>` having multiple `<td>`s with different data to modify for a same task, use:
+<!-- Visible field shows the name -->
+<input type="text"
+       data-ac="/actor/autocomplete/1"
+       data-actarget="actor_id"
+       placeholder="Actor Name">
+```
 
-`<td data-resource="/task/[task_id]">`.
+**Controller must return JSON:**
+```json
+[
+  {"key": "123", "value": "John Doe"},
+  {"key": "456", "value": "Jane Smith"}
+]
+```
 
-### Generic Ajax-filled Modals
+**Special keys:**
+- `key: 'create'` - Triggers create-on-the-fly logic
 
-The top-level structure has an empty modal with `id="ajaxModal"` to which all the above functionality is attached. To implement that modal, use the following attributes in an `<a>` trigger element (buttons are usable the same way - see Bootstrap 4 documentation for further details):
-* `data-target="#ajaxModal"`,
-* `href="route generating the html to display in the modal"`, e.g. `href="/matter/1/edit"`
+### 3. AJAX Modal with `#ajaxModal`
 
-### Lists with a side panel showing Ajax loaded item details
+Single reusable modal that loads content dynamically:
 
-Example: the `actor.index` view with a side-panel receiving the `actor.show` view of a selected actor.
+```html
+<a href="/matter/123/events"
+   data-bs-toggle="modal"
+   data-bs-target="#ajaxModal"
+   data-size="modal-lg"
+   title="Event History">
+  View Events
+</a>
+```
 
-The `app.blade.php` file contains generic functions for handling these. The index view should have:
-* a column with a `table` for the list, and 
-* a column for the panel. 
+**Modal lifecycle:**
+1. Click trigger → Fetches content from `href`
+2. Sets modal title from `title` attribute
+3. Applies size from `data-size` (optional)
+4. Loads HTML into modal body
 
-The panel is a `card` having a `card-body` with `id="ajaxPanel"`.
+## Core Helper Functions
 
-The first cell of each table row is an `<a>` element with attributes: 
-* `href="link of the show view`" and 
-* `data-panel="ajaxPanel"`
+Located in `public/js/main.js`:
+
+### `fetchREST(url, method, body)`
+Performs AJAX with automatic CSRF token handling:
+
+```javascript
+// Create
+fetchREST('/event', 'POST', new FormData(myForm))
+  .then(data => { /* handle response */ });
+
+// Update
+const params = new URLSearchParams();
+params.append('field', 'value');
+fetchREST('/resource/123', 'PUT', params)
+  .then(data => { /* handle response */ });
+
+// Delete
+fetchREST('/resource/123', 'DELETE')
+  .then(data => { /* handle response */ });
+```
+
+### `reloadPart(url, partId)`
+Refreshes a specific page section:
+
+```javascript
+reloadPart(window.location.href, 'actorPanel');
+```
+
+### `submitModalForm(target, form, after, submitButton)`
+Standardized modal form submission:
+
+```javascript
+submitModalForm('/event', addEventForm, 'reloadModal', e.target);
+```
+
+## Data Attributes Reference
+
+| Attribute | Purpose | Example |
+|-----------|---------|---------|
+| `data-resource` | REST endpoint for resource | `data-resource="/task/123"` |
+| `data-ac` | Autocomplete URL | `data-ac="/actor/autocomplete"` |
+| `data-actarget` | Hidden input to populate | `data-actarget="actor_id"` |
+| `data-aclength` | Min chars before trigger | `data-aclength="2"` |
+| `data-bs-toggle` | Bootstrap modal trigger | `data-bs-toggle="modal"` |
+| `data-bs-target` | Modal selector | `data-bs-target="#ajaxModal"` |
+| `data-size` | Modal size class | `data-size="modal-lg"` |
+| `data-panel` | Side panel selector | `data-panel="ajaxPanel"` |
+
+## Common Patterns
+
+### Pattern: Collapsible Add Form
+```html
+<a data-bs-toggle="collapse" href="#addEventRow">+ Add Event</a>
+
+<tr id="addEventRow" class="collapse">
+  <td colspan="5">
+    <form id="addEventForm">
+      <input type="hidden" name="matter_id" value="123">
+      <input type="text" name="event_date">
+      <button type="button" id="addEventSubmit">✓</button>
+    </form>
+  </td>
+</tr>
+
+<script>
+document.getElementById('addEventSubmit').onclick = () => {
+  fetchREST('/event', 'POST', new FormData(addEventForm))
+    .then(data => {
+      if (!data.errors) {
+        reloadPart(window.location.href, 'eventList');
+      }
+    });
+};
+</script>
+```
+
+### Pattern: Table with Inline Editing
+```html
+<table>
+  <tbody>
+    @foreach ($tasks as $task)
+    <tr data-resource="/task/{{ $task->id }}">
+      <td>
+        <input class="form-control noformat"
+               name="due_date"
+               value="{{ $task->due_date }}">
+      </td>
+      <td>
+        <input class="noformat"
+               type="checkbox"
+               name="done"
+               {{ $task->done ? 'checked' : '' }}>
+      </td>
+    </tr>
+    @endforeach
+  </tbody>
+</table>
+```
+
+### Pattern: Autocomplete with Dynamic Action
+```html
+<form id="addActorForm">
+  <input type="hidden" name="actor_id">
+  <input type="text" id="actorName"
+         data-ac="/actor/autocomplete/1"
+         data-actarget="actor_id">
+
+  <button type="button" id="submitActor">Add</button>
+</form>
+
+<script>
+document.getElementById('actorName').addEventListener('acCompleted', event => {
+  const selectedItem = event.detail;
+
+  if (selectedItem.key === 'create') {
+    // Create new actor on the fly
+    fetchREST('/actor', 'POST',
+      new URLSearchParams('name=' + selectedItem.value))
+      .then(response => {
+        addActorForm.actor_id.value = response.id;
+      });
+  }
+});
+
+document.getElementById('submitActor').onclick = () => {
+  fetchREST('/actor-pivot', 'POST', new FormData(addActorForm))
+    .then(data => {
+      if (!data.errors) {
+        reloadPart(window.location.href, 'actorPanel');
+      }
+    });
+};
+</script>
+```
+
+## Event System
+
+### Custom Events
+
+**`acCompleted`** - Fired when autocomplete selection is made:
+```javascript
+input.addEventListener('acCompleted', event => {
+  const selectedItem = event.detail; // {key, value, label, ...}
+  console.log('Selected:', selectedItem.key);
+});
+```
+
+**`xhrsent`** - Fired after successful inline edit:
+```javascript
+ajaxPanel.addEventListener('xhrsent', () => {
+  refreshList(); // Update the list view
+});
+```
+
+### Global Event Delegation
+
+All interactions use event delegation on `#app` element:
+- Works with dynamically added content
+- Single listener per event type
+- Clean separation of concerns
+
+## Development Workflow
+
+### 1. Adding a New Feature
+
+1. Use existing patterns from this guide
+2. Leverage `data-` attributes for configuration
+3. Use event delegation (attach to `#app`)
+4. Follow inline edit pattern for editable fields
+5. Reuse `#ajaxModal` for dialogs
+
+### 2. Build Process
+
+```bash
+# Install dependencies
+composer install
+yarn install
+
+# Development (with hot reload)
+yarn dev
+
+# Production build
+yarn build
+
+# Run tests
+./vendor/bin/phpunit
+```
+
+### 3. File Structure
+
+- **`public/js/main.js`** - Core helpers and global event listeners
+- **`public/js/tables.js`** - List filtering functionality
+- **`public/js/matter-show.js`** - Matter detail page interactions
+- **`public/js/[view]-index.js`** - View-specific list functionality
+- **`resources/js/app.js`** - Vite entry point (imports Bootstrap, Sass)
+- **`resources/sass/app.scss`** - Global styles
+
+## Best Practices
+
+✅ **DO:**
+- Use `.noformat` for inline editing
+- Configure via `data-` attributes
+- Reuse `#ajaxModal` for all modals
+- Use `fetchREST()` for AJAX operations
+- Use `reloadPart()` for partial updates
+- Follow existing patterns
+
+❌ **DON'T:**
+- Add jQuery or heavy frameworks
+- Create new modals (use `#ajaxModal`)
+- Use `fetch()` directly (use `fetchREST()`)
+- Reload full page when partial update works
+- Break inline editing system
+- Skip CSRF token handling
+
+## Validation
+
+### Server-Side (Controller)
+```php
+$validated = $request->validate([
+    'field' => 'required|string|max:255'
+]);
+
+// Laravel automatically returns on failure:
+// {"errors": {"field": ["Error message"]}, "message": "..."}
+```
+
+### Client-Side Handling
+```javascript
+fetchREST('/resource', 'POST', formData)
+  .then(data => {
+    if (data.errors) {
+      // Errors handled automatically by processSubmitErrors()
+      // Or manually:
+      Object.entries(data.errors).forEach(([field, messages]) => {
+        alert(`${field}: ${messages[0]}`);
+      });
+    } else {
+      // Success - redirect or update UI
+      reloadPart(window.location.href, 'panelId');
+    }
+  });
+```
+
+## Troubleshooting
+
+### Modal not loading content?
+- Check browser console for errors
+- Verify `href` attribute contains valid route
+- Ensure controller returns HTML (not JSON)
+
+### Inline edit not saving?
+- Check `data-resource` exists on parent `<tr>` or `<div>`
+- Verify field has `.noformat` class
+- Confirm route accepts PUT requests
+- Check browser console for CSRF errors
+
+### Autocomplete not working?
+- Verify `data-ac` URL returns JSON array
+- Check JSON has `key` and `value` fields
+- Ensure `data-actarget` matches hidden input name
+- Look for JavaScript errors in console
+
+## Complete Documentation
+
+This guide covers the essentials. For comprehensive technical reference, including:
+- Detailed implementation guides
+- Troubleshooting scenarios
+- Alpine.js integration guide
+- Performance considerations
+- Testing strategies
+- Architecture diagrams
+
+See **[FRONTEND-ARCHITECTURE.md](FRONTEND-ARCHITECTURE.md)** in the `/docs` directory.
+
+## Contributing
+
+When adding frontend features:
+1. Maintain native JavaScript approach
+2. Use existing patterns from this guide
+3. Add inline comments for complex logic
+4. Test with read-only user permissions
+5. Verify CSRF protection works
+6. Update documentation if adding new patterns
+
+## Questions?
+
+- **GitHub Issues**: https://github.com/jjdejong/phpip/issues
+- **Wiki**: https://github.com/jjdejong/phpip/wiki
+- **Detailed Docs**: `/docs/FRONTEND-ARCHITECTURE.md`
